@@ -1,0 +1,8 @@
+.pio/
+.pioenvs/
+.pio/build/
+backend/vendor/
+backend/.env
+backend/storage/logs/*
+!backend/storage/logs/.gitkeep
+backend/node_modules/
