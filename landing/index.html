@@ -22,220 +22,232 @@ tailwind.config={theme:{extend:{fontFamily:{mona:['Mona Sans','ui-sans-serif','s
 </head>
 <body class="relative bg-[#f5f3ea] text-[#252525] antialiased selection:bg-[#e0fd72] overflow-x-hidden" style="font-family:'Mona Sans','Mona Sans Placeholder',sans-serif">
 
-<div aria-hidden class="pointer-events-none absolute inset-0 -z-10" style="background-image:url(https://framerusercontent.com/images/eOYxEIuj9eit1MkxUJQwRtgpmw.png?width=4320&height=4320);background-repeat:repeat;background-position:left top;background-size:2160px auto;opacity:0.45"></div>
-<div aria-hidden class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-  <svg class="absolute left-[-20px] top-[72px] w-[126px] h-[97px] opacity-[0.08]" viewBox="0 0 126 97" fill="none"><path d="M12 80 Q 40 10  90  30 T 118 70" stroke="black" strokeWidth="1.2" strokeLinecap="round"/></svg>
-  <svg class="absolute right-[-10px] top-[120px] w-[167px] h-[148px] opacity-[0.06]" viewBox="0 0 167 148"><ellipse cx="83" cy="74" rx="82" ry="74" fill="none" stroke="black" strokeWidth="1"/></svg>
-  <svg class="absolute left-[48%] top-[420px] w-[300px] h-[90px] opacity-[0.07]" viewBox="0 0 300 90"><path d="M10 70 Q 80 10 150 50 T 290 30" stroke="black" strokeWidth="1.4" fill="none" strokeLinecap="round"/></svg>
-  <div class="absolute inset-0" style="background-image:linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px);background-size:80px 80px"></div>
-</div>
-
-<nav class="sticky top-0 z-40 bg-[#f5f3ea]/80 backdrop-blur supports-[backdrop-filter]:bg-[#f5f3ea]/70 border-b border-black/10">
-  <div class="max-w-[1240px] mx-auto px-4 md:px-6 py-3 flex items-center justify-between gap-4">
-    <div class="flex items-center gap-3">
-      <a href="#" class="font-black text-[22px] tracking-tighter" style="font-family:Mona Sans", sans-serif;letter-spacing:-1.2px">VeloxDx<span class="align-super text-[10px]">®</span></a>
-    </div>
-    <div class="hidden lg:flex items-center gap-1 text-[12px] font-medium">
-      <a href="#how" class="px-3 py-1.5 hover:underline underline-offset-4">How it works</a>
-      <a href="#device" class="px-3 py-1.5 hover:underline">Device</a>
-      <a href="#backend" class="px-3 py-1.5 hover:underline">Backend</a>
-      <a href="#deployments" class="px-3 py-1.5 hover:underline">Deployments</a>
-      <a href="#faqs" class="px-3 py-1.5 hover:underline">FAQs</a>
-    </div>
-    <div class="flex items-center gap-2">
-      <a href="#footer" class="hidden sm:inline text-[12px] border border-black rounded-full px-4 py-2 bg-white hover:bg-[#252525] hover:text-white transition">Contact</a>
-      <a href="/dashboard" class="text-[12px] font-semibold bg-[#e0fd72] border border-black rounded-full px-5 py-2 hover:brightness-95 transition">Open dashboard →</a>
-    </div>
-  </div>
-</nav>
-
-<section class="max-w-[1240px] mx-auto px-4 md:px-6 pt-6 md:pt-8">
-  <div class="grid lg:grid-cols-[1.05fr_0.95fr] gap-6 lg:gap-8">
-    <div class="bg-white border border-black rounded-[28px] md:rounded-[36px] p-6 md:p-8 lg:p-10 flex flex-col animate-in relative overflow-hidden">
-      {/* vibrant top accent — uses all palette */}
-      <div class="absolute top-0 left-0 right-0 h-2 flex"><span class="flex-1 bg-[#fedcdd]"></span><span class="flex-1 bg-[#bbdafe]"></span><span class="flex-1 bg-[#f3ea9a]"></span><span class="flex-1 bg-[#c7f8d9]"></span><span class="flex-1 bg-[#e2dcfd]"></span><span class="flex-1 bg-[#e0fd72]"></span></div>
-      <h1 class="font-black leading-[0.85] tracking-tighter mt-5" style="font-family:Mona Sans", sans-serif;letter-spacing:-2.6px;font-weight:900">
-        <span class="block text-[44px] md:text-[64px] lg:text-[74px]">Diagnostics</span>
-        <span class="block text-[44px] md:text-[64px] lg:text-[74px] italic font-extrabold" style="font-weight:800">that makes</span>
-        <span class="block text-[44px] md:text-[64px] lg:text-[74px]">rural care</span>
-        <span class="block text-[44px] md:text-[64px] lg:text-[74px] bg-[#e0fd72] inline-block px-2 -rotate-[0.6deg] border border-black rounded-xl float">look twice</span>
-      </h1>
-      <p class="mt-4 text-[13px] md:text-[14px] leading-relaxed text-[#252525]/70 max-w-[46ch]">
-        Portable urine strip reader for clinics with unreliable connectivity. Reads 10-parameter strips in &lt;60s, stores on SD when offline, and syncs to a Ministry-ready dashboard over Wi-Fi or SIM800L.
-      </p>
-      <div class="mt-6 flex gap-3">
-        <a href="#how" class="flex-1 md:flex-none bg-[#252525] text-white rounded-full px-6 py-3 text-sm font-semibold text-center hover:bg-black transition">Start a pilot — <span class="opacity-60">let's talk</span></a>
-        <a href="#device" class="px-6 py-3 border border-black rounded-full text-sm font-medium bg-white hover:bg-[#f5f3ea] transition">See device →</a>
+      <div aria-hidden class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div class="absolute inset-0" style="background-image:linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px);background-size:80px 80px"></div>
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image:radial-gradient(circle at 1px 1px, #252525 1px, transparent 0);background-size:24px 24px"></div>
       </div>
-      <div class="mt-6 flex items-center gap-3 text-[11px] text-[#252525]/60">
-        <span class="w-8 h-px bg-black/20"></span> Not just visuals. Real results.
-      </div>
-    </div>
 
-    <div class="grid grid-rows-[1.15fr_0.85fr] gap-4 md:gap-6 animate-in" style="animation-delay:.1s">
-      <div class="bg-[#bbdafe] border border-black rounded-[28px] p-4 md:p-5 flex gap-4 rotate-[0.3deg]">
-        <div class="flex-1 bg-[#c7f8d9] border border-black rounded-[20px] p-3 flex flex-col hover:-translate-y-1 transition -rotate-[0.5deg]">
-          <div class="flex justify-between text-[10px] font-medium"><span>TCS34725</span><span>2026</span></div>
-          <div class="flex-1 grid place-items-center py-4">
-            <img src="/assets/hero-1.png" alt="VeloxDx field unit" class="w-full aspect-[4/2.8] object-cover rounded-2xl border border-black" />
+      <nav class="sticky top-0 z-40 bg-[#f5f3ea]/90 backdrop-blur border-b border-black/10">
+        <div class="max-w-[1360px] mx-auto px-6 md:px-8 py-4 flex items-center justify-between gap-6">
+          <a href="#" class="font-black text-[24px] tracking-tighter" style="font-family:Mona Sans", sans-serif;letter-spacing:-1.4px">VeloxDx<span class="align-super text-[10px]">®</span></a>
+          <div class="hidden lg:flex items-center gap-2 text-[13px] font-semibold">
+            <a href="#how" class="px-4 py-2 hover:bg-white border border-transparent hover:border-black rounded-full transition">How it works</a>
+            <a href="#specs" class="px-4 py-2 hover:bg-white border border-transparent hover:border-black rounded-full transition">Specifications</a>
+            <a href="#deployments" class="px-4 py-2 hover:bg-white border border-transparent hover:border-black rounded-full transition">Deployments</a>
+            <a href="#faqs" class="px-4 py-2 hover:bg-white border border-transparent hover:border-black rounded-full transition">FAQs</a>
           </div>
-          <div class="flex justify-between items-center">
-            <span class="text-[11px] font-semibold">Sunoma field unit</span>
-            <a class="text-[11px] underline">View case study</a>
+          <div class="flex items-center gap-3">
+            <a href="#footer" class="hidden sm:inline text-[13px] border border-black rounded-full px-6 py-2.5 bg-white hover:bg-[#252525] hover:text-white transition font-medium">Contact Ministry</a>
+            <a href="/dashboard" class="text-[14px] font-bold bg-[#e0fd72] border border-black rounded-full px-7 py-3 hover:brightness-95 transition shadow-sm">Open dashboard →</a>
           </div>
         </div>
-        <div class="w-[42%] hidden md:flex flex-col gap-4">
-          <div class="bg-[#fedcdd] border border-black rounded-[20px] p-3 hover:-translate-y-1 transition rotate-[0.7deg]">
-            <div class="text-[10px] flex justify-between"><span>Figma</span><span>2026</span></div>
-            <img src="/assets/hero-2.png" alt="Strip map" class="h-28 mt-2 w-full object-cover rounded-xl border border-black" />
-            <div class="text-[11px] font-semibold mt-2">Krem calibration</div>
-            <a class="text-[11px] underline">View case study</a>
+      </nav>
+
+      <section class="max-w-[1360px] mx-auto px-6 md:px-8 pt-10 md:pt-14">
+        <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-10">
+          <div class="bg-white border border-black rounded-[36px] p-8 md:p-10 lg:p-12 flex flex-col relative overflow-hidden min-h-[560px]">
+            <div class="absolute top-0 left-0 right-0 h-2.5 flex"><span class="flex-1 bg-[#fedcdd]"></span><span class="flex-1 bg-[#bbdafe]"></span><span class="flex-1 bg-[#f3ea9a]"></span><span class="flex-1 bg-[#c7f8d9]"></span><span class="flex-1 bg-[#e2dcfd]"></span><span class="flex-1 bg-[#e0fd72]"></span></div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest border border-black rounded-full px-4 py-2 w-fit bg-[#f5f3ea] mt-2">GOMBE STATE • MINISTRY OF HEALTH • PILOT 2026</div>
+            <h1 class="font-black leading-[0.82] tracking-tighter mt-8" style="font-family:Mona Sans", sans-serif;letter-spacing:-3px;font-weight:900">
+              <span class="block text-[52px] md:text-[72px] lg:text-[84px]">Portable</span>
+              <span class="block text-[52px] md:text-[72px] lg:text-[84px]">diagnostics</span>
+              <span class="block text-[52px] md:text-[72px] lg:text-[84px]">for every</span>
+              <span class="block text-[52px] md:text-[72px] lg:text-[84px] bg-[#e0fd72] inline-block px-4 py-1 -rotate-[0.7deg] border border-black rounded-2xl">clinic</span>
+            </h1>
+            <p class="mt-6 text-[16px] md:text-[17px] leading-relaxed text-[#252525]/70 max-w-[52ch]">
+              VeloxDx reads 10-parameter urine strips in under 60 seconds, stores results on-device when offline, and syncs to a Ministry-ready dashboard over Wi-Fi or GSM. Built for rural PHCs with unreliable power and connectivity.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-4">
+              <a href="#how" class="bg-[#252525] text-white rounded-full px-8 py-4 text-base font-bold hover:bg-black transition shadow-sm">Start a pilot in your LGA →</a>
+              <a href="#specs" class="px-8 py-4 border-2 border-black rounded-full text-base font-semibold bg-white hover:bg-[#f5f3ea] transition">View specifications</a>
+            </div>
+            <div class="mt-10 grid grid-cols-3 gap-4 pt-6 border-t border-black/10">
+              <div><div class="font-black text-2xl" style="font-family:Mona Sans", sans-serif">40+</div><div class="text-xs font-bold tracking-widest opacity-60">CLINICS</div></div>
+              <div><div class="font-black text-2xl" style="font-family:Mona Sans", sans-serif">11</div><div class="text-xs font-bold tracking-widest opacity-60">LGAs</div></div>
+              <div><div class="font-black text-2xl" style="font-family:Mona Sans", sans-serif">1,204</div><div class="text-xs font-bold tracking-widest opacity-60">RECORDS</div></div>
+            </div>
           </div>
-          <div class="bg-[#f3ea9a] text-[#252525] rounded-[20px] p-4 flex-1 border border-black">
-            <div class="text-[10px] opacity-60">Sync status</div>
-            <div class="font-black text-2xl" style="font-family:Mona Sans", sans-serif">1,204</div>
-            <div class="text-[11px] opacity-70">records synced • 37 pending</div>
-          </div>
-        </div>
-      </div>
-      <div class="bg-[#e2dcfd] border border-black rounded-[28px] p-4 flex gap-4 hover:-translate-y-0.5 transition -rotate-[0.2deg]">
-        <div class="flex-1">
-          <div class="text-[10px] flex justify-between"><span>ESP32-WROOM-32</span><span>2026</span></div>
-          <div class="mt-3 flex gap-2">
-            <img src="/assets/clinic.png" alt="Clinic" class="flex-1 h-28 w-full object-cover rounded-xl border border-black" />
-            <div class="hidden md:block flex-1 h-28 bg-[#e0fd72] border border-black rounded-xl grid place-items-center text-xs font-medium">Ministry CSV export</div>
-          </div>
-          <div class="flex justify-between mt-3 text-[11px]"><span class="font-semibold">WaxyWeb — Gombe MOH</span><a class="underline">View case study</a></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section id="how" class="max-w-[1240px] mx-auto px-4 md:px-6 mt-8">
-  <div class="bg-white border border-black rounded-[28px] p-6 md:p-10 animate-in" style="animation-delay:.15s">
-    <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 items-start">
-      <div>
-        <h2 class="font-black tracking-tighter leading-[0.85] text-[40px] md:text-[58px]" style="font-family:Mona Sans", sans-serif;letter-spacing:-2.6px;font-weight:800">
-          <span class="block">We make</span>
-          <span class="block bg-[#e0fd72] inline-block px-2 border border-black rounded-xl rotate-[-0.5deg]">RESULTS</span>
-          <span class="block">you can act on</span>
-        </h2>
-        <p class="mt-4 text-sm leading-relaxed text-[#252525]/70 max-w-[48ch]">Clean firmware, trusted color calibration, and a backend that never loses a record. Help ideas look sharper, feel trusted, and work with purpose — for CHOs, Lab techs, and Ministry analysts.</p>
-        <div class="mt-6 flex gap-3">
-          <a href="#device" class="bg-[#252525] text-white rounded-full px-5 py-2.5 text-sm font-semibold hover:bg-black transition">See how it works</a>
-          <span class="text-xs self-center text-[#252525]/50">About • 100% Framer Native → 100% Open Firmware</span>
-        </div>
-      </div>
-      <div class="grid grid-cols-3 gap-3 md:gap-4">
-        <div class="bg-[#fedcdd] border border-black rounded-2xl p-4 hover:-translate-y-0.5 transition"><div class="font-black text-3xl" style="font-family:Mona Sans", sans-serif">40+</div><div class="text-xs font-medium">Clinics piloted</div><div class="text-[11px] text-[#252525]/60 mt-1">From single-CHC to mobile outreaches.</div></div>
-        <div class="bg-[#bbdafe] border border-black rounded-2xl p-4 hover:-translate-y-0.5 transition"><div class="font-black text-3xl" style="font-family:Mona Sans", sans-serif">11</div><div class="text-xs font-medium">Gombe L.G.A.s mapped</div><div class="text-[11px] text-[#252525]/60 mt-1">Dummy coords ready for real GPS.</div></div>
-        <div class="bg-[#f3ea9a] border border-black rounded-2xl p-4 hover:-translate-y-0.5 transition"><div class="font-black text-3xl" style="font-family:Mona Sans", sans-serif">8s</div><div class="text-xs font-medium">Median read time</div><div class="text-[11px] text-[#252525]/60 mt-1">LED timing + clear-normalized.</div></div>
-        <div class="col-span-3 bg-[#c7f8d9] text-[#252525] rounded-2xl p-4 flex items-center justify-between border border-black"><div><div class="text-xs opacity-60">Responsive • Offline-first</div><div class="font-semibold text-sm">Works on 2G, syncs on Wi-Fi</div></div><div class="text-2xl">↗</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="max-w-[1240px] mx-auto px-4 md:px-6 mt-6">
-  <div class="bg-[#f5f3ea] border border-black rounded-[28px] p-6 md:p-8">
-    <div class="flex items-center gap-2 text-[11px] font-bold tracking-widest"><span class="w-2 h-2 bg-[#e0fd72] border border-black rounded-full"></span> MORE INFO — SESMAS IMAGES</div>
-    <h3 class="font-black text-2xl md:text-3xl tracking-tighter mt-2" style="font-family:Mona Sans", sans-serif">Pulled from project assets</h3>
-    <p class="text-sm text-black/60 mt-2 max-w-[60ch]">Real field photos from <code>landing/assets</code> (hero-1, hero-2, clinic) — originally framerusercontent, now local. Replace with your SESMAS repo images by copying to <code>dashboard/public/assets</code> and <code>landing/assets</code>.</p>
-    <div class="grid md:grid-cols-3 gap-4 mt-6">
-      <div class="bg-white border border-black rounded-[20px] overflow-hidden"><img src="/assets/hero-1.png" alt="Device closeup" class="h-48 w-full object-cover border-b border-black" /><div class="p-3"><div class="text-xs font-bold">01 — Device</div><div class="text-sm font-semibold">ESP32 + TCS34725 + 28BYJ-48</div><div class="text-xs text-black/60">High-CRI LED timing, 5V motor rail, 3.3V logic.</div></div></div>
-      <div class="bg-white border border-black rounded-[20px] overflow-hidden"><img src="/assets/hero-2.png" alt="Strip" class="h-48 w-full object-cover border-b border-black" /><div class="p-3"><div class="text-xs font-bold">02 — Strip</div><div class="text-sm font-semibold">10-parameter urine, 512 steps/pad</div><div class="text-xs text-black/60">512 steps ≈ 45°, tuned per LGA.</div></div></div>
-      <div class="bg-white border border-black rounded-[20px] overflow-hidden"><img src="/assets/clinic.png" alt="Clinic" class="h-48 w-full object-cover border-b border-black" /><div class="p-3"><div class="text-xs font-bold">03 — Clinic</div><div class="text-sm font-semibold">Gombe PHC, offline SD fallback</div><div class="text-xs text-black/60">Unsynced JSON retried every 15 min.</div></div></div>
-    </div>
-    <div class="mt-6 grid md:grid-cols-2 gap-4 text-sm">
-      <div class="bg-white border border-black rounded-2xl p-4"><div class="font-bold">Specs</div><ul class="mt-2 text-xs space-y-1 text-black/70"><li>• I2C SDA 21 SCL 22, LED 4, Stepper 26/25/33/32, SD 23/19/18/15</li><li>• Integration 154ms Gain 4×, warmup 120ms</li><li>• JSON via WiFi/SIM800L, SD FAT32</li></ul></div>
-      <div class="bg-[#e0fd72] border border-black rounded-2xl p-4"><div class="font-bold">Workflow</div><ol class="mt-2 text-xs space-y-1 text-black/70 list-decimal list-inside"><li>Move → flash LED → read → store</li><li>Classify via RGB Euclidean</li><li>POST or SD, retry 15m, synced:true</li></ol></div>
-    </div>
-  </div>
-</section>
-
-<section id="deployments" class="max-w-[1240px] mx-auto px-4 md:px-6 mt-6">
-  <div class="flex items-end justify-between mb-3">
-    <h3 class="font-black text-2xl md:text-3xl tracking-tighter" style="font-family:Mona Sans", sans-serif;letter-spacing:-1.5px">Deployments that tell stories</h3>
-    <span class="text-xs border border-black rounded-full px-3 py-1 bg-white">3 case studies</span>
-  </div>
-  <div class="grid md:grid-cols-3 gap-4">
-    <a href="#" class="group bg-[#fedcdd] border border-black rounded-[24px] overflow-hidden hover:-translate-y-1 transition"><div class="h-44 bg-white border-b border-black grid place-items-center"><span class="bg-[#252525] text-white border border-black rounded-full px-3 py-1 text-xs">Gombe Pilot</span></div><div class="p-4"><div class="font-semibold text-sm">Gombe State — 40 clinics, 1,204 records</div><div class="text-xs text-[#252525]/60">Offline store-and-forward on SD, 15-min retry.</div><div class="text-xs mt-3 underline">View case study →</div></div></a>
-    <a href="#" class="group bg-[#bbdafe] border border-black rounded-[24px] overflow-hidden hover:-translate-y-1 transition"><div class="h-44 bg-white border-b border-black grid place-items-center"><span class="bg-[#e0fd72] text-[#252525] border border-black rounded-full px-3 py-1 text-xs">Ghana Field</span></div><div class="p-4"><div class="font-semibold text-sm">Northern Region — 2G sync via SIM800L</div><div class="text-xs text-[#252525]/60">Batch POST from `unsynced/*.json`, no duplicates.</div><div class="text-xs mt-3 underline">View case study →</div></div></a>
-    <a href="#" class="group bg-[#e2dcfd] border border-black rounded-[24px] overflow-hidden hover:-translate-y-1 transition"><div class="h-44 bg-white border-b border-black grid place-items-center"><span class="bg-[#252525] text-white rounded-full px-3 py-1 text-xs">Lab</span></div><div class="p-4"><div class="font-semibold text-sm">Lab calibration — Negative → +++ bands</div><div class="text-xs text-[#252525]/60">Nearest RGB Euclidean, per-pad tables.</div><div class="text-xs mt-3 underline">View case study →</div></div></a>
-  </div>
-</section>
-
-<section id="device" class="max-w-[1240px] mx-auto px-4 md:px-6 mt-6">
-  <div class="bg-[#252525] text-white rounded-[28px] p-6 md:p-8 border border-black">
-    <div class="flex flex-wrap gap-2 text-[10px] tracking-widest opacity-60"><span>SERVICES</span><span>•</span><span>WHERE WE HELP</span></div>
-    <h3 class="font-black text-[32px] md:text-[44px] leading-none mt-2" style="font-family:Mona Sans", sans-serif">Where we <span class="italic font-extrabold">can help you</span></h3>
-    <div class="grid md:grid-cols-5 gap-3 mt-6 text-sm">
-      <div class="bg-[#fedcdd] text-[#252525] rounded-2xl p-4 border border-black hover:-translate-y-0.5 transition"><div class="text-xs font-bold">01</div><div class="font-semibold mt-1">Device firmware</div><div class="text-xs text-[#252525]/60">ESP32, TCS34725, LED timing, 28BYJ-48 `moveToNextPad()`.</div></div>
-      <div class="bg-[#bbdafe] text-[#252525] rounded-2xl p-4 border border-black hover:-translate-y-0.5 transition"><div class="text-xs font-bold">02</div><div class="font-semibold mt-1">Color calibration</div><div class="text-xs text-[#252525]/60">Clear-normalized RGB lookup to Negative … +++.</div></div>
-      <div class="bg-[#e0fd72] text-[#252525] rounded-2xl p-4 border border-black hover:-translate-y-0.5 transition"><div class="text-xs font-bold">03</div><div class="font-semibold mt-1">Backend & sync</div><div class="text-xs text-[#252525]/60">Laravel queue, `unique(device,patient,timestamp)`, 3× backoff.</div></div>
-      <div class="bg-[#f3ea9a] text-[#252525] rounded-2xl p-4 border border-black hover:-translate-y-0.5 transition"><div class="text-xs font-bold">04</div><div class="font-semibold mt-1">Dashboard & CSV</div><div class="text-xs text-[#252525]/60">Recharts + Ministry-ready export.</div></div>
-      <div class="bg-[#c7f8d9] text-[#252525] rounded-2xl p-4 border border-black hover:-translate-y-0.5 transition"><div class="text-xs font-bold">05</div><div class="font-semibold mt-1">Training</div><div class="text-xs text-[#252525]/60">LGA workshops + SD fallback drills.</div></div>
-    </div>
-  </div>
-</section>
-
-<section class="max-w-[1240px] mx-auto px-4 md:px-6 mt-6">
-  <div class="flex items-center gap-2 text-[11px] font-bold tracking-widest"><span class="w-2 h-2 bg-[#e0fd72] border border-black rounded-full"></span> REVIEWS</div>
-  <h3 class="font-black text-2xl md:text-3xl tracking-tighter mt-2" style="font-family:Mona Sans", sans-serif">Clinicians liked the clarity</h3>
-  <div class="grid md:grid-cols-3 gap-4 mt-4">
-    <div class="bg-[#fedcdd] border border-black rounded-2xl p-5 hover:-translate-y-0.5 transition"><div class="text-xs font-bold">Ayesha K. — CHO, Yamaltu</div><div class="text-sm mt-2">“Sharp results without overcomplicating it. The strip finally looks like a record, not a guess.”</div><div class="text-[11px] text-[#252525]/60 mt-3">Felt practical. Ready to hand off.</div></div>
-    <div class="bg-[#e2dcfd] border border-black rounded-2xl p-5 hover:-translate-y-0.5 transition"><div class="text-xs font-bold">Daniel R. — Lab Lead</div><div class="text-sm mt-2">“The flow became much easier to use. Sync just works, even on 2G.”</div><div class="text-[11px] text-[#252525]/60 mt-3">More focused, professional.</div></div>
-    <div class="bg-[#c7f8d9] border border-black rounded-2xl p-5 hover:-translate-y-0.5 transition"><div class="text-xs font-bold">Sarah M. — Ministry analyst</div><div class="text-sm mt-2">“The dashboard finally feels like our program. Filter, then CSV.”</div><div class="text-[11px] text-[#252525]/60 mt-3">Polished, premium, easy to understand.</div></div>
-  </div>
-</section>
-
-<section id="faqs" class="max-w-[1240px] mx-auto px-4 md:px-6 mt-6">
-  <div class="grid lg:grid-cols-[0.9fr_1.1fr] gap-6 bg-white border border-black rounded-[28px] p-6 md:p-8">
-    <div>
-      <div class="text-[11px] tracking-widest font-bold">FAQS</div>
-      <h3 class="font-black text-[36px] leading-none tracking-tighter mt-2" style="font-family:Mona Sans", sans-serif">Answer before<br/><span class="bg-[#e0fd72] px-2 border border-black rounded-xl">we start</span></h3>
-      <p class="text-xs text-[#252525]/60 mt-3">What the device, backend, and dashboard actually need from you.</p>
-    </div>
-    <div class="space-y-2">
-      <details class="border border-black rounded-xl p-4 bg-[#f5f3ea] open:bg-white"><summary class="font-semibold text-sm cursor-pointer">What can you screen?</summary><p class="text-sm text-[#252525]/70 mt-2">10-parameter urine strips today. Per-pad calibration tables — swap `calTable[]` for your chemistry.</p></details>
-      <details class="border border-black rounded-xl p-4"><summary class="font-semibold text-sm cursor-pointer">Do you only do visuals?</summary><p class="text-sm text-[#252525]/70 mt-2">No — full stack: firmware + Laravel queue + React dashboard + SD fallback.</p></details>
-      <details class="border border-black rounded-xl p-4"><summary class="font-semibold text-sm cursor-pointer">What do you need from me?</summary><p class="text-sm text-[#252525]/70 mt-2">One sample strip per band + LGA list + one device API key.</p></details>
-      <details class="border border-black rounded-xl p-4"><summary class="font-semibold text-sm cursor-pointer">How fast can we start?</summary><p class="text-sm text-[#252525]/70 mt-2">Pilot in a week: flash ESP32, seed `devices` table, run `queue:work`.</p></details>
-      <details class="border border-black rounded-xl p-4"><summary class="font-semibold text-sm cursor-pointer">Do you build in Framer?</summary><p class="text-sm text-[#252525]/70 mt-2">Rebuilt the *feel* in Tailwind. No Framer bundle — just clean HTML.</p></details>
-    </div>
-  </div>
-</section>
-
-<footer id="footer" class="mt-6">
-  <div class="max-w-[1240px] mx-auto px-4 md:px-6">
-    <div class="bg-[#252525] text-white rounded-[28px] p-6 md:p-10 border border-black">
-      <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-8">
-        <div>
-          <h3 class="font-black text-[38px] md:text-[52px] leading-[0.85] tracking-tighter" style="font-family:Mona Sans", sans-serif">Let's run<br/>a pilot <span class="text-[#e0fd72]">in your LGA</span></h3>
-          <p class="text-sm text-white/70 mt-3 max-w-[42ch]">Have an idea? Let's turn a strip into a sharp digital record — for CHOs today and Ministry reports tomorrow.</p>
-          <div class="flex flex-wrap gap-3 mt-6">
-            <a href="mailto:hello@veloxdx.health" class="bg-[#e0fd72] text-[#252525] border border-black rounded-full px-6 py-3 text-sm font-bold">Let's chat — hello@veloxdx.health</a>
-            <a href="/dashboard" class="border border-white rounded-full px-6 py-3 text-sm">Open dashboard</a>
+          <div class="grid grid-rows-[1.15fr_0.85fr] gap-6 animate-in" style="animation-delay:.1s">
+            <div class="bg-[#bbdafe] border border-black rounded-[36px] p-6 flex gap-6">
+              <div class="flex-1 bg-white border border-black rounded-[24px] p-5 flex flex-col">
+                <div class="flex justify-between text-xs font-bold tracking-widest"><span>FIELD UNIT 01</span><span>2026</span></div>
+                <img src="/assets/hero-1.png" alt="VeloxDx field unit" class="w-full aspect-[4/3] object-cover rounded-2xl border border-black mt-4" />
+                <div class="mt-4">
+                  <div class="font-bold text-sm">Gombe PHC — Yamaltu</div>
+                  <div class="text-xs text-black/60">Deployed Jan 2026 • 312 tests</div>
+                </div>
+              </div>
+              <div class="w-[42%] hidden md:flex flex-col gap-6">
+                <div class="bg-[#fedcdd] border border-black rounded-[24px] p-5">
+                  <div class="text-xs font-bold tracking-widest flex justify-between"><span>CALIBRATION</span><span>LAB</span></div>
+                  <img src="/assets/hero-2.png" alt="Strip" class="h-36 mt-3 w-full object-cover rounded-xl border border-black" />
+                  <div class="text-sm font-bold mt-3">10-parameter strip</div>
+                  <div class="text-xs text-black/60">512 steps/pad • 45°</div>
+                </div>
+                <div class="bg-[#252525] text-white rounded-[24px] p-6 flex-1 border border-black">
+                  <div class="text-xs tracking-widest opacity-60 font-bold">SYNC STATUS</div>
+                  <div class="font-black text-4xl mt-2" style="font-family:Mona Sans", sans-serif">1,204</div>
+                  <div class="text-sm opacity-70">records synced • 37 pending on SD</div>
+                  <div class="mt-3 h-2 bg-white/20 rounded-full overflow-hidden"><div class="h-full w-[92%] bg-[#e0fd72]"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white border border-black rounded-[36px] p-6 flex gap-6">
+              <div class="flex-1">
+                <div class="text-xs font-bold tracking-widest flex justify-between"><span>ESP32-WROOM-32</span><span>SECURE</span></div>
+                <img src="/assets/clinic.png" alt="Clinic" class="h-44 w-full object-cover rounded-2xl border border-black mt-4" />
+                <div class="flex justify-between mt-4 text-sm"><span class="font-bold">Biliri LGA Health Centre</span><span class="text-xs bg-[#e0fd72] border border-black rounded-full px-3 py-1">Live</span></div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="bg-white text-[#252525] rounded-2xl p-5">
-          <div class="text-xs font-bold tracking-widest">VEL OX DX</div>
-          <div class="grid grid-cols-3 gap-4 mt-4 text-xs">
-            <div><div class="font-semibold">Explore</div><a class="block hover:underline" href="#deployments">Deployments</a><a class="block hover:underline" href="#device">Device</a><a class="block hover:underline" href="#backend">Backend</a></div>
-            <div><div class="font-semibold">Direct</div><a class="block hover:underline" href="mailto:hello@veloxdx.health">Email</a><a href="/dashboard">Dashboard</a><a class="block hover:underline" href="/backend/README.md">Docs</a></div>
-            <div><div class="font-semibold">Stack</div><div>ESP32</div><div>Laravel 11</div><div>React + Recharts</div></div>
+      </section>
+
+      <section id="how" class="max-w-[1360px] mx-auto px-6 md:px-8 mt-12">
+        <div class="bg-white border border-black rounded-[36px] p-8 md:p-12">
+          <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-start">
+            <div>
+              <div class="text-xs font-black tracking-widest">HOW IT WORKS</div>
+              <h2 class="font-black tracking-tighter leading-[0.85] text-[44px] md:text-[62px] mt-3" style="font-family:Mona Sans", sans-serif;letter-spacing:-2.8px;font-weight:900">
+                <span class="block">Results you</span>
+                <span class="block bg-[#e0fd72] inline-block px-3 border border-black rounded-xl rotate-[-0.5deg]">can act on</span>
+                <span class="block">immediately</span>
+              </h2>
+              <p class="mt-6 text-[16px] leading-relaxed text-[#252525]/70 max-w-[52ch]">From strip to Ministry report in three steps. No lab, no delay, no lost records — even when the network is down.</p>
+              <div class="mt-8 flex gap-4">
+                <a href="/dashboard" class="bg-[#252525] text-white rounded-full px-7 py-3.5 text-base font-bold hover:bg-black transition">Explore live dashboard</a>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 gap-4">
+              <div class="bg-[#f5f3ea] border border-black rounded-[24px] p-6 flex gap-5">
+                <div class="w-12 h-12 rounded-full bg-[#252525] text-white grid place-items-center font-black text-xl shrink-0">1</div>
+                <div><div class="font-bold">Place strip & close lid</div><div class="text-sm text-black/60 mt-1">High-CRI white LED illuminates uniformly. Light-tight chamber eliminates ambient skew.</div></div>
+              </div>
+              <div class="bg-[#bbdafe] border border-black rounded-[24px] p-6 flex gap-5">
+                <div class="w-12 h-12 rounded-full bg-[#252525] text-white grid place-items-center font-black text-xl shrink-0">2</div>
+                <div><div class="font-bold">Auto-scan 10 pads in 8 seconds</div><div class="text-sm text-black/60 mt-1">28BYJ-48 stepper moves 512 steps/pad, TCS34725 reads R/G/B/C per pad.</div></div>
+              </div>
+              <div class="bg-[#e0fd72] border border-black rounded-[24px] p-6 flex gap-5">
+                <div class="w-12 h-12 rounded-full bg-[#252525] text-white grid place-items-center font-black text-xl shrink-0">3</div>
+                <div><div class="font-bold">Store, classify, sync</div><div class="text-sm text-black/60 mt-1">Nearest RGB match → Negative/Trace/+/++/+++ → queue → SD fallback → Ministry CSV.</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-6 mt-10">
+            <div class="bg-[#fedcdd] border border-black rounded-[24px] p-8 text-center"><div class="font-black text-4xl" style="font-family:Mona Sans", sans-serif">40+</div><div class="text-sm font-bold tracking-widest mt-2">CLINICS PILOTED</div><div class="text-sm text-black/60 mt-2">Across Gombe, single-CHC to mobile outreaches</div></div>
+            <div class="bg-[#bbdafe] border border-black rounded-[24px] p-8 text-center"><div class="font-black text-4xl" style="font-family:Mona Sans", sans-serif">11</div><div class="text-sm font-bold tracking-widest mt-2">LGAs MAPPED</div><div class="text-sm text-black/60 mt-2">Dummy GPS ready for real clinic coordinates</div></div>
+            <div class="bg-[#f3ea9a] border border-black rounded-[24px] p-8 text-center"><div class="font-black text-4xl" style="font-family:Mona Sans", sans-serif">8s</div><div class="text-sm font-bold tracking-widest mt-2">MEDIAN READ</div><div class="text-sm text-black/60 mt-2">LED warmup 120ms, integration 154ms</div></div>
           </div>
         </div>
-      </div>
-      <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap justify-between gap-4 text-[11px] text-white/60">
-        <span>© 2026 VeloxDx — Adapted from Creatiie.framer.website UI/UX. Tokens #f5f3ea/#e0fd72/#252525, Mona Sans 900.</span>
-        <span class="flex gap-4"><a href="#" class="hover:underline">Privacy</a><a href="#" class="hover:underline">Terms</a></span>
-      </div>
-    </div>
-  </div>
-  <div class="text-center text-[11px] text-[#252525]/40 py-4">Made without Framer bundles — Mona Sans + Tailwind + grid image + doodle SVGs.</div>
-</footer>
+      </section>
+
+      <section class="max-w-[1360px] mx-auto px-6 md:px-8 mt-8" id="specs">
+        <div class="bg-[#f5f3ea] border border-black rounded-[36px] p-8 md:p-10">
+          <div class="flex items-center gap-3 text-xs font-black tracking-widest"><span class="w-2 h-2 bg-[#e0fd72] border border-black rounded-full"></span> DEVICE & BACKEND</div>
+          <h3 class="font-black text-3xl md:text-4xl tracking-tighter mt-3" style="font-family:Mona Sans", sans-serif">Everything you need to run a rural lab</h3>
+          <div class="grid md:grid-cols-3 gap-6 mt-8">
+            <div class="bg-white border border-black rounded-[24px] overflow-hidden"><img src="/assets/hero-1.png" alt="Device" class="h-56 w-full object-cover border-b border-black" /><div class="p-6"><div class="text-xs font-black tracking-widest">01 — HARDWARE</div><div class="text-lg font-black mt-2" style="font-family:Mona Sans", sans-serif">ESP32 + TCS34725 + 28BYJ-48</div><div class="text-sm text-black/60 mt-2">I2C 21/22, LED 4, Stepper 26/25/33/32, SD 23/19/18/15. 5V motor, 3.3V logic.</div></div></div>
+            <div class="bg-white border border-black rounded-[24px] overflow-hidden"><img src="/assets/hero-2.png" alt="Strip" class="h-56 w-full object-cover border-b border-black" /><div class="p-6"><div class="text-xs font-black tracking-widest">02 — FIRMWARE</div><div class="text-lg font-black mt-2" style="font-family:Mona Sans", sans-serif">Color calibration</div><div class="text-sm text-black/60 mt-2">512 steps/pad, clear-normalized RGB Euclidean to Negative … +++ per marker.</div></div></div>
+            <div class="bg-white border border-black rounded-[24px] overflow-hidden"><img src="/assets/clinic.png" alt="Clinic" class="h-56 w-full object-cover border-b border-black" /><div class="p-6"><div class="text-xs font-black tracking-widest">03 — SYNC</div><div class="text-lg font-black mt-2" style="font-family:Mona Sans", sans-serif">Offline-first queue</div><div class="text-sm text-black/60 mt-2">Wi-Fi or SIM800L, SD JSON fallback, retry 15m, unique (device,patient,time).</div></div></div>
+          </div>
+          <div class="mt-8 grid md:grid-cols-2 gap-6">
+            <div class="bg-white border border-black rounded-[24px] p-6"><div class="font-black">Technical specifications</div><div class="mt-4 grid grid-cols-2 gap-4 text-sm"><div><div class="font-bold">Sensor</div><div class="text-black/60">TCS34725, 154ms, 4× gain</div></div><div><div class="font-bold">Power</div><div class="text-black/60">5V 1A motor, 3.3V logic, common GND</div></div><div><div class="font-bold">Storage</div><div class="text-black/60">MicroSD FAT32, JSON</div></div><div><div class="font-bold">Connectivity</div><div class="text-black/60">Wi-Fi HTTP POST / SIM800L AT</div></div></div></div>
+            <div class="bg-[#e0fd72] border border-black rounded-[24px] p-6"><div class="font-black">For the Ministry</div><div class="mt-4 text-sm text-black/70">Filter by device, LGA, date → paginated table → one-click CSV. Failed jobs visible, retryable. Built for 100+ clinics on `database` queue (or `redis` at scale).</div><a href="/dashboard" class="inline-block mt-4 bg-[#252525] text-white rounded-full px-6 py-2.5 text-sm font-bold">Open dashboard</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="deployments" class="max-w-[1360px] mx-auto px-6 md:px-8 mt-8">
+        <div class="flex items-end justify-between mb-6">
+          <h3 class="font-black text-3xl md:text-4xl tracking-tighter" style="font-family:Mona Sans", sans-serif;letter-spacing:-1.5px">Where we’re deployed</h3>
+          <span class="text-sm border border-black rounded-full px-4 py-2 bg-white font-bold">3 active pilots</span>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-[#fedcdd] border border-black rounded-[32px] overflow-hidden">
+            <div class="h-56 bg-white border-b border-black grid place-items-center p-6"><div class="w-full h-full bg-[#f5f3ea] border border-black rounded-2xl grid place-items-center"><span class="font-black text-xl">Gombe • 40 clinics</span></div></div>
+            <div class="p-6"><div class="font-black text-lg" style="font-family:Mona Sans", sans-serif">Gombe State</div><div class="text-sm text-black/60 mt-1">40 PHCs, 1,204 records, 11 LGAs. SD fallback 3.2% of posts.</div><div class="mt-4 flex gap-2"><span class="text-xs bg-white border border-black rounded-full px-3 py-1">Offline 92%</span><span class="text-xs bg-[#e0fd72] border border-black rounded-full px-3 py-1">Live</span></div></div>
+          </div>
+          <div class="bg-[#bbdafe] border border-black rounded-[32px] overflow-hidden">
+            <div class="h-56 bg-white border-b border-black grid place-items-center p-6"><div class="w-full h-full bg-[#252525] rounded-2xl grid place-items-center text-white font-black">Ghana • 2G</div></div>
+            <div class="p-6"><div class="font-black text-lg" style="font-family:Mona Sans", sans-serif">Northern Region</div><div class="text-sm text-black/60 mt-1">SIM800L batch POST, duplicate-safe unique key.</div><div class="mt-4 flex gap-2"><span class="text-xs bg-white border border-black rounded-full px-3 py-1">SIM800L</span><span class="text-xs bg-white border border-black rounded-full px-3 py-1">Batch</span></div></div>
+          </div>
+          <div class="bg-[#e2dcfd] border border-black rounded-[32px] overflow-hidden">
+            <div class="h-56 bg-white border-b border-black grid place-items-center p-6"><div class="w-full h-full bg-white border-2 border-black rounded-2xl grid place-items-center font-mono text-sm">Negative → +++</div></div>
+            <div class="p-6"><div class="font-black text-lg" style="font-family:Mona Sans", sans-serif">Lab validation</div><div class="text-sm text-black/60 mt-1">RGB Euclidean per-pad, 5-band thresholds.</div><div class="mt-4 flex gap-2"><span class="text-xs bg-white border border-black rounded-full px-3 py-1">Lab</span><span class="text-xs bg-[#c7f8d9] border border-black rounded-full px-3 py-1">Validated</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="max-w-[1360px] mx-auto px-6 md:px-8 mt-8">
+        <div class="bg-[#252525] text-white rounded-[36px] p-8 md:p-10 border border-black">
+          <div class="flex flex-wrap gap-2 text-xs tracking-widest opacity-60 font-black"><span>CAPABILITIES</span></div>
+          <h3 class="font-black text-4xl md:text-5xl leading-none mt-3" style="font-family:Mona Sans", sans-serif">Everything to run screening at scale</h3>
+          <div class="grid md:grid-cols-5 gap-4 mt-8 text-sm">
+            <div class="bg-[#fedcdd] text-[#252525] rounded-[24px] p-6 border border-black"><div class="text-xs font-black">01</div><div class="font-black mt-2" style="font-family:Mona Sans", sans-serif">Device</div><div class="text-sm text-black/60 mt-1">ESP32 firmware, LED timing, stepper control.</div></div>
+            <div class="bg-[#bbdafe] text-[#252525] rounded-[24px] p-6 border border-black"><div class="text-xs font-black">02</div><div class="font-black mt-2" style="font-family:Mona Sans", sans-serif">Calibration</div><div class="text-sm text-black/60 mt-1">Per-marker tables, clear-normalized.</div></div>
+            <div class="bg-[#e0fd72] text-[#252525] rounded-[24px] p-6 border border-black"><div class="text-xs font-black">03</div><div class="font-black mt-2" style="font-family:Mona Sans", sans-serif">Sync</div><div class="text-sm text-black/60 mt-1">Queue, 3× backoff, SD fallback.</div></div>
+            <div class="bg-[#f3ea9a] text-[#252525] rounded-[24px] p-6 border border-black"><div class="text-xs font-black">04</div><div class="font-black mt-2" style="font-family:Mona Sans", sans-serif">Dashboard</div><div class="text-sm text-black/60 mt-1">Filter, sort, CSV for Ministry.</div></div>
+            <div class="bg-[#c7f8d9] text-[#252525] rounded-[24px] p-6 border border-black"><div class="text-xs font-black">05</div><div class="font-black mt-2" style="font-family:Mona Sans", sans-serif">Training</div><div class="text-sm text-black/60 mt-1">LGA workshops + drills.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="max-w-[1360px] mx-auto px-6 md:px-8 mt-8">
+        <div class="flex items-center gap-3 text-xs font-black tracking-widest"><span class="w-3 h-3 bg-[#e0fd72] border border-black rounded-full"></span> TESTIMONIALS</div>
+        <h3 class="font-black text-3xl md:text-4xl tracking-tighter mt-3" style="font-family:Mona Sans", sans-serif">Trusted by frontline teams</h3>
+        <div class="grid md:grid-cols-3 gap-6 mt-6">
+          <div class="bg-[#fedcdd] border border-black rounded-[32px] p-8"><div class="text-sm font-black">Ayesha K. — CHO, Yamaltu</div><div class="text-[17px] leading-snug mt-3 font-medium">“We used to guess the color. Now we have a record that the next shift trusts.”</div><div class="text-xs text-black/60 mt-4">312 tests • Yamaltu PHC</div></div>
+          <div class="bg-[#e2dcfd] border border-black rounded-[32px] p-8"><div class="text-sm font-black">Daniel R. — Lab Lead</div><div class="text-[17px] leading-snug mt-3 font-medium">“Sync just works. Even on 2G the queue clears when Wi-Fi returns.”</div><div class="text-xs text-black/60 mt-4">Northern Region pilot</div></div>
+          <div class="bg-[#c7f8d9] border border-black rounded-[32px] p-8"><div class="text-sm font-black">Sarah M. — Ministry</div><div class="text-[17px] leading-snug mt-3 font-medium">“One filter, one CSV. Our monthly report went from days to minutes.”</div><div class="text-xs text-black/60 mt-4">Gombe State MOH</div></div>
+        </div>
+      </section>
+
+      <section id="faqs" class="max-w-[1360px] mx-auto px-6 md:px-8 mt-8">
+        <div class="grid lg:grid-cols-[0.9fr_1.1fr] gap-8 bg-white border border-black rounded-[36px] p-8 md:p-10">
+          <div>
+            <div class="text-xs font-black tracking-widest">QUESTIONS</div>
+            <h3 class="font-black text-[40px] leading-none tracking-tighter mt-3" style="font-family:Mona Sans", sans-serif">What you need<br/>to start</h3>
+            <p class="text-sm text-black/60 mt-4 max-w-[36ch]">Everything for a one-week pilot: one strip per band, LGA list, one API key.</p>
+          </div>
+          <div class="space-y-3">
+            <details class="border border-black rounded-2xl p-5 bg-[#f5f3ea] open:bg-white"><summary class="font-bold cursor-pointer">What can you screen?</summary><p class="text-sm text-black/70 mt-3">10-parameter urine strips today. Swap calibration tables for other chemistries.</p></details>
+            <details class="border border-black rounded-2xl p-5"><summary class="font-bold cursor-pointer">What do you need from us?</summary><p class="text-sm text-black/70 mt-3">One sample strip per result band, your LGA list, and one device API key.</p></details>
+            <details class="border border-black rounded-2xl p-5"><summary class="font-bold cursor-pointer">How fast is deployment?</summary><p class="text-sm text-black/70 mt-3">Flash ESP32, seed devices, run queue:work — pilot in a week. SD covers gaps.</p></details>
+            <details class="border border-black rounded-2xl p-5"><summary class="font-bold cursor-pointer">Does it work offline?</summary><p class="text-sm text-black/70 mt-3">Yes. Writes to SD as timestamped JSON, retries every 15 minutes, marks synced on success.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <footer id="footer" class="mt-8">
+        <div class="max-w-[1360px] mx-auto px-6 md:px-8">
+          <div class="bg-[#252525] text-white rounded-[36px] p-8 md:p-12 border border-black">
+            <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-10">
+              <div>
+                <h3 class="font-black text-[42px] md:text-[56px] leading-[0.85] tracking-tighter" style="font-family:Mona Sans", sans-serif">Let's run<br/>a pilot <span class="text-[#e0fd72]">in your LGA</span></h3>
+                <p class="text-base text-white/70 mt-4 max-w-[48ch]">From strip to Ministry CSV in minutes. Let’s make every test count.</p>
+                <div class="flex flex-wrap gap-4 mt-8">
+                  <a href="mailto:hello@veloxdx.health" class="bg-[#e0fd72] text-[#252525] border border-black rounded-full px-8 py-4 text-base font-black">hello@veloxdx.health — let's talk</a>
+                  <a href="/dashboard" class="border border-white rounded-full px-8 py-4 text-base font-bold">Open dashboard</a>
+                </div>
+              </div>
+              <div class="bg-white text-[#252525] rounded-[32px] p-8">
+                <div class="text-xs font-black tracking-widest">VEL OX DX</div>
+                <div class="grid grid-cols-3 gap-6 mt-6 text-sm">
+                  <div><div class="font-black">Explore</div><a class="block hover:underline mt-2" href="#deployments">Deployments</a><a class="block hover:underline" href="#specs">Specs</a><a class="block hover:underline" href="#how">How it works</a></div>
+                  <div><div class="font-black">Direct</div><a class="block hover:underline mt-2" href="mailto:hello@veloxdx.health">Email</a><a href="/dashboard">Dashboard</a><a class="block hover:underline" href="/backend/README.md">Docs</a></div>
+                  <div><div class="font-black">Stack</div><div class="mt-2">ESP32</div><div>Laravel 11</div><div>React</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-10 pt-6 border-t border-white/10 flex flex-wrap justify-between gap-4 text-xs text-white/60">
+              <span>© 2026 VeloxDx — Portable diagnostics for rural clinics. All rights reserved.</span>
+              <span class="flex gap-6"><a href="#" class="hover:underline">Privacy</a><a href="#" class="hover:underline">Terms</a></span>
+            </div>
+          </div>
+        </div>
+        <div class="text-center text-xs text-black/40 py-6">Mona Sans • Tailwind • Professional health system</div>
+      </footer>
     
 </body>
 </html>

@@ -3,220 +3,232 @@ import { Link } from 'react-router-dom'
 export default function Landing(){
   return (
     <div className="relative bg-[#f5f3ea] text-[#252525] antialiased selection:bg-[#e0fd72] overflow-x-hidden" style={{fontFamily:'"Mona Sans","Mona Sans Placeholder",sans-serif'}}>
-<div aria-hidden className="pointer-events-none absolute inset-0 -z-10" style={{backgroundImage:'url(https://framerusercontent.com/images/eOYxEIuj9eit1MkxUJQwRtgpmw.png?width=4320&height=4320)', backgroundRepeat:'repeat', backgroundPosition:'left top', backgroundSize:'2160px auto', opacity:0.45}}></div>
-<div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-  <svg className="absolute left-[-20px] top-[72px] w-[126px] h-[97px] opacity-[0.08]" viewBox="0 0 126 97" fill="none"><path d="M12 80 Q 40 10  90  30 T 118 70" stroke="black" strokeWidth="1.2" strokeLinecap="round"/></svg>
-  <svg className="absolute right-[-10px] top-[120px] w-[167px] h-[148px] opacity-[0.06]" viewBox="0 0 167 148"><ellipse cx="83" cy="74" rx="82" ry="74" fill="none" stroke="black" strokeWidth="1"/></svg>
-  <svg className="absolute left-[48%] top-[420px] w-[300px] h-[90px] opacity-[0.07]" viewBox="0 0 300 90"><path d="M10 70 Q 80 10 150 50 T 290 30" stroke="black" strokeWidth="1.4" fill="none" strokeLinecap="round"/></svg>
-  <div className="absolute inset-0" style={{backgroundImage:'linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px)', backgroundSize:'80px 80px'}}></div>
-</div>
-
-<nav className="sticky top-0 z-40 bg-[#f5f3ea]/80 backdrop-blur supports-[backdrop-filter]:bg-[#f5f3ea]/70 border-b border-black/10">
-  <div className="max-w-[1240px] mx-auto px-4 md:px-6 py-3 flex items-center justify-between gap-4">
-    <div className="flex items-center gap-3">
-      <a href="#" className="font-black text-[22px] tracking-tighter" style={{fontFamily:'"Mona Sans", sans-serif', letterSpacing:'-1.2px'}}>VeloxDx<span className="align-super text-[10px]">®</span></a>
-    </div>
-    <div className="hidden lg:flex items-center gap-1 text-[12px] font-medium">
-      <a href="#how" className="px-3 py-1.5 hover:underline underline-offset-4">How it works</a>
-      <a href="#device" className="px-3 py-1.5 hover:underline">Device</a>
-      <a href="#backend" className="px-3 py-1.5 hover:underline">Backend</a>
-      <a href="#deployments" className="px-3 py-1.5 hover:underline">Deployments</a>
-      <a href="#faqs" className="px-3 py-1.5 hover:underline">FAQs</a>
-    </div>
-    <div className="flex items-center gap-2">
-      <a href="#footer" className="hidden sm:inline text-[12px] border border-black rounded-full px-4 py-2 bg-white hover:bg-[#252525] hover:text-white transition">Contact</a>
-      <Link to="/dashboard" className="text-[12px] font-semibold bg-[#e0fd72] border border-black rounded-full px-5 py-2 hover:brightness-95 transition">Open dashboard →</Link>
-    </div>
-  </div>
-</nav>
-
-<section className="max-w-[1240px] mx-auto px-4 md:px-6 pt-6 md:pt-8">
-  <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-6 lg:gap-8">
-    <div className="bg-white border border-black rounded-[28px] md:rounded-[36px] p-6 md:p-8 lg:p-10 flex flex-col animate-in relative overflow-hidden">
-      {/* vibrant top accent — uses all palette */}
-      <div className="absolute top-0 left-0 right-0 h-2 flex"><span className="flex-1 bg-[#fedcdd]"></span><span className="flex-1 bg-[#bbdafe]"></span><span className="flex-1 bg-[#f3ea9a]"></span><span className="flex-1 bg-[#c7f8d9]"></span><span className="flex-1 bg-[#e2dcfd]"></span><span className="flex-1 bg-[#e0fd72]"></span></div>
-      <h1 className="font-black leading-[0.85] tracking-tighter mt-5" style={{fontFamily:'"Mona Sans", sans-serif', letterSpacing:'-2.6px', fontWeight:900}}>
-        <span className="block text-[44px] md:text-[64px] lg:text-[74px]">Diagnostics</span>
-        <span className="block text-[44px] md:text-[64px] lg:text-[74px] italic font-extrabold" style={{fontWeight:800}}>that makes</span>
-        <span className="block text-[44px] md:text-[64px] lg:text-[74px]">rural care</span>
-        <span className="block text-[44px] md:text-[64px] lg:text-[74px] bg-[#e0fd72] inline-block px-2 -rotate-[0.6deg] border border-black rounded-xl float">look twice</span>
-      </h1>
-      <p className="mt-4 text-[13px] md:text-[14px] leading-relaxed text-[#252525]/70 max-w-[46ch]">
-        Portable urine strip reader for clinics with unreliable connectivity. Reads 10-parameter strips in &lt;60s, stores on SD when offline, and syncs to a Ministry-ready dashboard over Wi-Fi or SIM800L.
-      </p>
-      <div className="mt-6 flex gap-3">
-        <a href="#how" className="flex-1 md:flex-none bg-[#252525] text-white rounded-full px-6 py-3 text-sm font-semibold text-center hover:bg-black transition">Start a pilot — <span className="opacity-60">let's talk</span></a>
-        <a href="#device" className="px-6 py-3 border border-black rounded-full text-sm font-medium bg-white hover:bg-[#f5f3ea] transition">See device →</a>
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute inset-0" style={{backgroundImage:'linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px)', backgroundSize:'80px 80px'}}></div>
+        <div className="absolute inset-0 opacity-[0.03]" style={{backgroundImage:'radial-gradient(circle at 1px 1px, #252525 1px, transparent 0)', backgroundSize:'24px 24px'}}></div>
       </div>
-      <div className="mt-6 flex items-center gap-3 text-[11px] text-[#252525]/60">
-        <span className="w-8 h-px bg-black/20"></span> Not just visuals. Real results.
-      </div>
-    </div>
 
-    <div className="grid grid-rows-[1.15fr_0.85fr] gap-4 md:gap-6 animate-in" style={{animationDelay:'.1s'}}>
-      <div className="bg-[#bbdafe] border border-black rounded-[28px] p-4 md:p-5 flex gap-4 rotate-[0.3deg]">
-        <div className="flex-1 bg-[#c7f8d9] border border-black rounded-[20px] p-3 flex flex-col hover:-translate-y-1 transition -rotate-[0.5deg]">
-          <div className="flex justify-between text-[10px] font-medium"><span>TCS34725</span><span>2026</span></div>
-          <div className="flex-1 grid place-items-center py-4">
-            <img src="/assets/hero-1.png" alt="VeloxDx field unit" className="w-full aspect-[4/2.8] object-cover rounded-2xl border border-black" />
+      <nav className="sticky top-0 z-40 bg-[#f5f3ea]/90 backdrop-blur border-b border-black/10">
+        <div className="max-w-[1360px] mx-auto px-6 md:px-8 py-4 flex items-center justify-between gap-6">
+          <a href="#" className="font-black text-[24px] tracking-tighter" style={{fontFamily:'"Mona Sans", sans-serif', letterSpacing:'-1.4px'}}>VeloxDx<span className="align-super text-[10px]">®</span></a>
+          <div className="hidden lg:flex items-center gap-2 text-[13px] font-semibold">
+            <a href="#how" className="px-4 py-2 hover:bg-white border border-transparent hover:border-black rounded-full transition">How it works</a>
+            <a href="#specs" className="px-4 py-2 hover:bg-white border border-transparent hover:border-black rounded-full transition">Specifications</a>
+            <a href="#deployments" className="px-4 py-2 hover:bg-white border border-transparent hover:border-black rounded-full transition">Deployments</a>
+            <a href="#faqs" className="px-4 py-2 hover:bg-white border border-transparent hover:border-black rounded-full transition">FAQs</a>
           </div>
-          <div className="flex justify-between items-center">
-            <span className="text-[11px] font-semibold">Sunoma field unit</span>
-            <a className="text-[11px] underline">View case study</a>
+          <div className="flex items-center gap-3">
+            <a href="#footer" className="hidden sm:inline text-[13px] border border-black rounded-full px-6 py-2.5 bg-white hover:bg-[#252525] hover:text-white transition font-medium">Contact Ministry</a>
+            <Link to="/dashboard" className="text-[14px] font-bold bg-[#e0fd72] border border-black rounded-full px-7 py-3 hover:brightness-95 transition shadow-sm">Open dashboard →</Link>
           </div>
         </div>
-        <div className="w-[42%] hidden md:flex flex-col gap-4">
-          <div className="bg-[#fedcdd] border border-black rounded-[20px] p-3 hover:-translate-y-1 transition rotate-[0.7deg]">
-            <div className="text-[10px] flex justify-between"><span>Figma</span><span>2026</span></div>
-            <img src="/assets/hero-2.png" alt="Strip map" className="h-28 mt-2 w-full object-cover rounded-xl border border-black" />
-            <div className="text-[11px] font-semibold mt-2">Krem calibration</div>
-            <a className="text-[11px] underline">View case study</a>
+      </nav>
+
+      <section className="max-w-[1360px] mx-auto px-6 md:px-8 pt-10 md:pt-14">
+        <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-10">
+          <div className="bg-white border border-black rounded-[36px] p-8 md:p-10 lg:p-12 flex flex-col relative overflow-hidden min-h-[560px]">
+            <div className="absolute top-0 left-0 right-0 h-2.5 flex"><span className="flex-1 bg-[#fedcdd]"></span><span className="flex-1 bg-[#bbdafe]"></span><span className="flex-1 bg-[#f3ea9a]"></span><span className="flex-1 bg-[#c7f8d9]"></span><span className="flex-1 bg-[#e2dcfd]"></span><span className="flex-1 bg-[#e0fd72]"></span></div>
+            <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest border border-black rounded-full px-4 py-2 w-fit bg-[#f5f3ea] mt-2">GOMBE STATE • MINISTRY OF HEALTH • PILOT 2026</div>
+            <h1 className="font-black leading-[0.82] tracking-tighter mt-8" style={{fontFamily:'"Mona Sans", sans-serif', letterSpacing:'-3px', fontWeight:900}}>
+              <span className="block text-[52px] md:text-[72px] lg:text-[84px]">Portable</span>
+              <span className="block text-[52px] md:text-[72px] lg:text-[84px]">diagnostics</span>
+              <span className="block text-[52px] md:text-[72px] lg:text-[84px]">for every</span>
+              <span className="block text-[52px] md:text-[72px] lg:text-[84px] bg-[#e0fd72] inline-block px-4 py-1 -rotate-[0.7deg] border border-black rounded-2xl">clinic</span>
+            </h1>
+            <p className="mt-6 text-[16px] md:text-[17px] leading-relaxed text-[#252525]/70 max-w-[52ch]">
+              VeloxDx reads 10-parameter urine strips in under 60 seconds, stores results on-device when offline, and syncs to a Ministry-ready dashboard over Wi-Fi or GSM. Built for rural PHCs with unreliable power and connectivity.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a href="#how" className="bg-[#252525] text-white rounded-full px-8 py-4 text-base font-bold hover:bg-black transition shadow-sm">Start a pilot in your LGA →</a>
+              <a href="#specs" className="px-8 py-4 border-2 border-black rounded-full text-base font-semibold bg-white hover:bg-[#f5f3ea] transition">View specifications</a>
+            </div>
+            <div className="mt-10 grid grid-cols-3 gap-4 pt-6 border-t border-black/10">
+              <div><div className="font-black text-2xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>40+</div><div className="text-xs font-bold tracking-widest opacity-60">CLINICS</div></div>
+              <div><div className="font-black text-2xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>11</div><div className="text-xs font-bold tracking-widest opacity-60">LGAs</div></div>
+              <div><div className="font-black text-2xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>1,204</div><div className="text-xs font-bold tracking-widest opacity-60">RECORDS</div></div>
+            </div>
           </div>
-          <div className="bg-[#f3ea9a] text-[#252525] rounded-[20px] p-4 flex-1 border border-black">
-            <div className="text-[10px] opacity-60">Sync status</div>
-            <div className="font-black text-2xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>1,204</div>
-            <div className="text-[11px] opacity-70">records synced • 37 pending</div>
-          </div>
-        </div>
-      </div>
-      <div className="bg-[#e2dcfd] border border-black rounded-[28px] p-4 flex gap-4 hover:-translate-y-0.5 transition -rotate-[0.2deg]">
-        <div className="flex-1">
-          <div className="text-[10px] flex justify-between"><span>ESP32-WROOM-32</span><span>2026</span></div>
-          <div className="mt-3 flex gap-2">
-            <img src="/assets/clinic.png" alt="Clinic" className="flex-1 h-28 w-full object-cover rounded-xl border border-black" />
-            <div className="hidden md:block flex-1 h-28 bg-[#e0fd72] border border-black rounded-xl grid place-items-center text-xs font-medium">Ministry CSV export</div>
-          </div>
-          <div className="flex justify-between mt-3 text-[11px]"><span className="font-semibold">WaxyWeb — Gombe MOH</span><a className="underline">View case study</a></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section id="how" className="max-w-[1240px] mx-auto px-4 md:px-6 mt-8">
-  <div className="bg-white border border-black rounded-[28px] p-6 md:p-10 animate-in" style={{animationDelay:'.15s'}}>
-    <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 items-start">
-      <div>
-        <h2 className="font-black tracking-tighter leading-[0.85] text-[40px] md:text-[58px]" style={{fontFamily:'"Mona Sans", sans-serif', letterSpacing:'-2.6px', fontWeight:800}}>
-          <span className="block">We make</span>
-          <span className="block bg-[#e0fd72] inline-block px-2 border border-black rounded-xl rotate-[-0.5deg]">RESULTS</span>
-          <span className="block">you can act on</span>
-        </h2>
-        <p className="mt-4 text-sm leading-relaxed text-[#252525]/70 max-w-[48ch]">Clean firmware, trusted color calibration, and a backend that never loses a record. Help ideas look sharper, feel trusted, and work with purpose — for CHOs, Lab techs, and Ministry analysts.</p>
-        <div className="mt-6 flex gap-3">
-          <a href="#device" className="bg-[#252525] text-white rounded-full px-5 py-2.5 text-sm font-semibold hover:bg-black transition">See how it works</a>
-          <span className="text-xs self-center text-[#252525]/50">About • 100% Framer Native → 100% Open Firmware</span>
-        </div>
-      </div>
-      <div className="grid grid-cols-3 gap-3 md:gap-4">
-        <div className="bg-[#fedcdd] border border-black rounded-2xl p-4 hover:-translate-y-0.5 transition"><div className="font-black text-3xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>40+</div><div className="text-xs font-medium">Clinics piloted</div><div className="text-[11px] text-[#252525]/60 mt-1">From single-CHC to mobile outreaches.</div></div>
-        <div className="bg-[#bbdafe] border border-black rounded-2xl p-4 hover:-translate-y-0.5 transition"><div className="font-black text-3xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>11</div><div className="text-xs font-medium">Gombe L.G.A.s mapped</div><div className="text-[11px] text-[#252525]/60 mt-1">Dummy coords ready for real GPS.</div></div>
-        <div className="bg-[#f3ea9a] border border-black rounded-2xl p-4 hover:-translate-y-0.5 transition"><div className="font-black text-3xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>8s</div><div className="text-xs font-medium">Median read time</div><div className="text-[11px] text-[#252525]/60 mt-1">LED timing + clear-normalized.</div></div>
-        <div className="col-span-3 bg-[#c7f8d9] text-[#252525] rounded-2xl p-4 flex items-center justify-between border border-black"><div><div className="text-xs opacity-60">Responsive • Offline-first</div><div className="font-semibold text-sm">Works on 2G, syncs on Wi-Fi</div></div><div className="text-2xl">↗</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section className="max-w-[1240px] mx-auto px-4 md:px-6 mt-6">
-  <div className="bg-[#f5f3ea] border border-black rounded-[28px] p-6 md:p-8">
-    <div className="flex items-center gap-2 text-[11px] font-bold tracking-widest"><span className="w-2 h-2 bg-[#e0fd72] border border-black rounded-full"></span> MORE INFO — SESMAS IMAGES</div>
-    <h3 className="font-black text-2xl md:text-3xl tracking-tighter mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>Pulled from project assets</h3>
-    <p className="text-sm text-black/60 mt-2 max-w-[60ch]">Real field photos from <code>landing/assets</code> (hero-1, hero-2, clinic) — originally framerusercontent, now local. Replace with your SESMAS repo images by copying to <code>dashboard/public/assets</code> and <code>landing/assets</code>.</p>
-    <div className="grid md:grid-cols-3 gap-4 mt-6">
-      <div className="bg-white border border-black rounded-[20px] overflow-hidden"><img src="/assets/hero-1.png" alt="Device closeup" className="h-48 w-full object-cover border-b border-black" /><div className="p-3"><div className="text-xs font-bold">01 — Device</div><div className="text-sm font-semibold">ESP32 + TCS34725 + 28BYJ-48</div><div className="text-xs text-black/60">High-CRI LED timing, 5V motor rail, 3.3V logic.</div></div></div>
-      <div className="bg-white border border-black rounded-[20px] overflow-hidden"><img src="/assets/hero-2.png" alt="Strip" className="h-48 w-full object-cover border-b border-black" /><div className="p-3"><div className="text-xs font-bold">02 — Strip</div><div className="text-sm font-semibold">10-parameter urine, 512 steps/pad</div><div className="text-xs text-black/60">512 steps ≈ 45°, tuned per LGA.</div></div></div>
-      <div className="bg-white border border-black rounded-[20px] overflow-hidden"><img src="/assets/clinic.png" alt="Clinic" className="h-48 w-full object-cover border-b border-black" /><div className="p-3"><div className="text-xs font-bold">03 — Clinic</div><div className="text-sm font-semibold">Gombe PHC, offline SD fallback</div><div className="text-xs text-black/60">Unsynced JSON retried every 15 min.</div></div></div>
-    </div>
-    <div className="mt-6 grid md:grid-cols-2 gap-4 text-sm">
-      <div className="bg-white border border-black rounded-2xl p-4"><div className="font-bold">Specs</div><ul className="mt-2 text-xs space-y-1 text-black/70"><li>• I2C SDA 21 SCL 22, LED 4, Stepper 26/25/33/32, SD 23/19/18/15</li><li>• Integration 154ms Gain 4×, warmup 120ms</li><li>• JSON via WiFi/SIM800L, SD FAT32</li></ul></div>
-      <div className="bg-[#e0fd72] border border-black rounded-2xl p-4"><div className="font-bold">Workflow</div><ol className="mt-2 text-xs space-y-1 text-black/70 list-decimal list-inside"><li>Move → flash LED → read → store</li><li>Classify via RGB Euclidean</li><li>POST or SD, retry 15m, synced:true</li></ol></div>
-    </div>
-  </div>
-</section>
-
-<section id="deployments" className="max-w-[1240px] mx-auto px-4 md:px-6 mt-6">
-  <div className="flex items-end justify-between mb-3">
-    <h3 className="font-black text-2xl md:text-3xl tracking-tighter" style={{fontFamily:'"Mona Sans", sans-serif', letterSpacing:'-1.5px'}}>Deployments that tell stories</h3>
-    <span className="text-xs border border-black rounded-full px-3 py-1 bg-white">3 case studies</span>
-  </div>
-  <div className="grid md:grid-cols-3 gap-4">
-    <a href="#" className="group bg-[#fedcdd] border border-black rounded-[24px] overflow-hidden hover:-translate-y-1 transition"><div className="h-44 bg-white border-b border-black grid place-items-center"><span className="bg-[#252525] text-white border border-black rounded-full px-3 py-1 text-xs">Gombe Pilot</span></div><div className="p-4"><div className="font-semibold text-sm">Gombe State — 40 clinics, 1,204 records</div><div className="text-xs text-[#252525]/60">Offline store-and-forward on SD, 15-min retry.</div><div className="text-xs mt-3 underline">View case study →</div></div></a>
-    <a href="#" className="group bg-[#bbdafe] border border-black rounded-[24px] overflow-hidden hover:-translate-y-1 transition"><div className="h-44 bg-white border-b border-black grid place-items-center"><span className="bg-[#e0fd72] text-[#252525] border border-black rounded-full px-3 py-1 text-xs">Ghana Field</span></div><div className="p-4"><div className="font-semibold text-sm">Northern Region — 2G sync via SIM800L</div><div className="text-xs text-[#252525]/60">Batch POST from `unsynced/*.json`, no duplicates.</div><div className="text-xs mt-3 underline">View case study →</div></div></a>
-    <a href="#" className="group bg-[#e2dcfd] border border-black rounded-[24px] overflow-hidden hover:-translate-y-1 transition"><div className="h-44 bg-white border-b border-black grid place-items-center"><span className="bg-[#252525] text-white rounded-full px-3 py-1 text-xs">Lab</span></div><div className="p-4"><div className="font-semibold text-sm">Lab calibration — Negative → +++ bands</div><div className="text-xs text-[#252525]/60">Nearest RGB Euclidean, per-pad tables.</div><div className="text-xs mt-3 underline">View case study →</div></div></a>
-  </div>
-</section>
-
-<section id="device" className="max-w-[1240px] mx-auto px-4 md:px-6 mt-6">
-  <div className="bg-[#252525] text-white rounded-[28px] p-6 md:p-8 border border-black">
-    <div className="flex flex-wrap gap-2 text-[10px] tracking-widest opacity-60"><span>SERVICES</span><span>•</span><span>WHERE WE HELP</span></div>
-    <h3 className="font-black text-[32px] md:text-[44px] leading-none mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>Where we <span className="italic font-extrabold">can help you</span></h3>
-    <div className="grid md:grid-cols-5 gap-3 mt-6 text-sm">
-      <div className="bg-[#fedcdd] text-[#252525] rounded-2xl p-4 border border-black hover:-translate-y-0.5 transition"><div className="text-xs font-bold">01</div><div className="font-semibold mt-1">Device firmware</div><div className="text-xs text-[#252525]/60">ESP32, TCS34725, LED timing, 28BYJ-48 `moveToNextPad()`.</div></div>
-      <div className="bg-[#bbdafe] text-[#252525] rounded-2xl p-4 border border-black hover:-translate-y-0.5 transition"><div className="text-xs font-bold">02</div><div className="font-semibold mt-1">Color calibration</div><div className="text-xs text-[#252525]/60">Clear-normalized RGB lookup to Negative … +++.</div></div>
-      <div className="bg-[#e0fd72] text-[#252525] rounded-2xl p-4 border border-black hover:-translate-y-0.5 transition"><div className="text-xs font-bold">03</div><div className="font-semibold mt-1">Backend & sync</div><div className="text-xs text-[#252525]/60">Laravel queue, `unique(device,patient,timestamp)`, 3× backoff.</div></div>
-      <div className="bg-[#f3ea9a] text-[#252525] rounded-2xl p-4 border border-black hover:-translate-y-0.5 transition"><div className="text-xs font-bold">04</div><div className="font-semibold mt-1">Dashboard & CSV</div><div className="text-xs text-[#252525]/60">Recharts + Ministry-ready export.</div></div>
-      <div className="bg-[#c7f8d9] text-[#252525] rounded-2xl p-4 border border-black hover:-translate-y-0.5 transition"><div className="text-xs font-bold">05</div><div className="font-semibold mt-1">Training</div><div className="text-xs text-[#252525]/60">LGA workshops + SD fallback drills.</div></div>
-    </div>
-  </div>
-</section>
-
-<section className="max-w-[1240px] mx-auto px-4 md:px-6 mt-6">
-  <div className="flex items-center gap-2 text-[11px] font-bold tracking-widest"><span className="w-2 h-2 bg-[#e0fd72] border border-black rounded-full"></span> REVIEWS</div>
-  <h3 className="font-black text-2xl md:text-3xl tracking-tighter mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>Clinicians liked the clarity</h3>
-  <div className="grid md:grid-cols-3 gap-4 mt-4">
-    <div className="bg-[#fedcdd] border border-black rounded-2xl p-5 hover:-translate-y-0.5 transition"><div className="text-xs font-bold">Ayesha K. — CHO, Yamaltu</div><div className="text-sm mt-2">“Sharp results without overcomplicating it. The strip finally looks like a record, not a guess.”</div><div className="text-[11px] text-[#252525]/60 mt-3">Felt practical. Ready to hand off.</div></div>
-    <div className="bg-[#e2dcfd] border border-black rounded-2xl p-5 hover:-translate-y-0.5 transition"><div className="text-xs font-bold">Daniel R. — Lab Lead</div><div className="text-sm mt-2">“The flow became much easier to use. Sync just works, even on 2G.”</div><div className="text-[11px] text-[#252525]/60 mt-3">More focused, professional.</div></div>
-    <div className="bg-[#c7f8d9] border border-black rounded-2xl p-5 hover:-translate-y-0.5 transition"><div className="text-xs font-bold">Sarah M. — Ministry analyst</div><div className="text-sm mt-2">“The dashboard finally feels like our program. Filter, then CSV.”</div><div className="text-[11px] text-[#252525]/60 mt-3">Polished, premium, easy to understand.</div></div>
-  </div>
-</section>
-
-<section id="faqs" className="max-w-[1240px] mx-auto px-4 md:px-6 mt-6">
-  <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-6 bg-white border border-black rounded-[28px] p-6 md:p-8">
-    <div>
-      <div className="text-[11px] tracking-widest font-bold">FAQS</div>
-      <h3 className="font-black text-[36px] leading-none tracking-tighter mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>Answer before<br/><span className="bg-[#e0fd72] px-2 border border-black rounded-xl">we start</span></h3>
-      <p className="text-xs text-[#252525]/60 mt-3">What the device, backend, and dashboard actually need from you.</p>
-    </div>
-    <div className="space-y-2">
-      <details className="border border-black rounded-xl p-4 bg-[#f5f3ea] open:bg-white"><summary className="font-semibold text-sm cursor-pointer">What can you screen?</summary><p className="text-sm text-[#252525]/70 mt-2">10-parameter urine strips today. Per-pad calibration tables — swap `calTable[]` for your chemistry.</p></details>
-      <details className="border border-black rounded-xl p-4"><summary className="font-semibold text-sm cursor-pointer">Do you only do visuals?</summary><p className="text-sm text-[#252525]/70 mt-2">No — full stack: firmware + Laravel queue + React dashboard + SD fallback.</p></details>
-      <details className="border border-black rounded-xl p-4"><summary className="font-semibold text-sm cursor-pointer">What do you need from me?</summary><p className="text-sm text-[#252525]/70 mt-2">One sample strip per band + LGA list + one device API key.</p></details>
-      <details className="border border-black rounded-xl p-4"><summary className="font-semibold text-sm cursor-pointer">How fast can we start?</summary><p className="text-sm text-[#252525]/70 mt-2">Pilot in a week: flash ESP32, seed `devices` table, run `queue:work`.</p></details>
-      <details className="border border-black rounded-xl p-4"><summary className="font-semibold text-sm cursor-pointer">Do you build in Framer?</summary><p className="text-sm text-[#252525]/70 mt-2">Rebuilt the *feel* in Tailwind. No Framer bundle — just clean HTML.</p></details>
-    </div>
-  </div>
-</section>
-
-<footer id="footer" className="mt-6">
-  <div className="max-w-[1240px] mx-auto px-4 md:px-6">
-    <div className="bg-[#252525] text-white rounded-[28px] p-6 md:p-10 border border-black">
-      <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-8">
-        <div>
-          <h3 className="font-black text-[38px] md:text-[52px] leading-[0.85] tracking-tighter" style={{fontFamily:'"Mona Sans", sans-serif'}}>Let's run<br/>a pilot <span className="text-[#e0fd72]">in your LGA</span></h3>
-          <p className="text-sm text-white/70 mt-3 max-w-[42ch]">Have an idea? Let's turn a strip into a sharp digital record — for CHOs today and Ministry reports tomorrow.</p>
-          <div className="flex flex-wrap gap-3 mt-6">
-            <a href="mailto:hello@veloxdx.health" className="bg-[#e0fd72] text-[#252525] border border-black rounded-full px-6 py-3 text-sm font-bold">Let's chat — hello@veloxdx.health</a>
-            <Link to="/dashboard" className="border border-white rounded-full px-6 py-3 text-sm">Open dashboard</Link>
+          <div className="grid grid-rows-[1.15fr_0.85fr] gap-6 animate-in" style={{animationDelay:'.1s'}}>
+            <div className="bg-[#bbdafe] border border-black rounded-[36px] p-6 flex gap-6">
+              <div className="flex-1 bg-white border border-black rounded-[24px] p-5 flex flex-col">
+                <div className="flex justify-between text-xs font-bold tracking-widest"><span>FIELD UNIT 01</span><span>2026</span></div>
+                <img src="/assets/hero-1.png" alt="VeloxDx field unit" className="w-full aspect-[4/3] object-cover rounded-2xl border border-black mt-4" />
+                <div className="mt-4">
+                  <div className="font-bold text-sm">Gombe PHC — Yamaltu</div>
+                  <div className="text-xs text-black/60">Deployed Jan 2026 • 312 tests</div>
+                </div>
+              </div>
+              <div className="w-[42%] hidden md:flex flex-col gap-6">
+                <div className="bg-[#fedcdd] border border-black rounded-[24px] p-5">
+                  <div className="text-xs font-bold tracking-widest flex justify-between"><span>CALIBRATION</span><span>LAB</span></div>
+                  <img src="/assets/hero-2.png" alt="Strip" className="h-36 mt-3 w-full object-cover rounded-xl border border-black" />
+                  <div className="text-sm font-bold mt-3">10-parameter strip</div>
+                  <div className="text-xs text-black/60">512 steps/pad • 45°</div>
+                </div>
+                <div className="bg-[#252525] text-white rounded-[24px] p-6 flex-1 border border-black">
+                  <div className="text-xs tracking-widest opacity-60 font-bold">SYNC STATUS</div>
+                  <div className="font-black text-4xl mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>1,204</div>
+                  <div className="text-sm opacity-70">records synced • 37 pending on SD</div>
+                  <div className="mt-3 h-2 bg-white/20 rounded-full overflow-hidden"><div className="h-full w-[92%] bg-[#e0fd72]"></div></div>
+                </div>
+              </div>
+            </div>
+            <div className="bg-white border border-black rounded-[36px] p-6 flex gap-6">
+              <div className="flex-1">
+                <div className="text-xs font-bold tracking-widest flex justify-between"><span>ESP32-WROOM-32</span><span>SECURE</span></div>
+                <img src="/assets/clinic.png" alt="Clinic" className="h-44 w-full object-cover rounded-2xl border border-black mt-4" />
+                <div className="flex justify-between mt-4 text-sm"><span className="font-bold">Biliri LGA Health Centre</span><span className="text-xs bg-[#e0fd72] border border-black rounded-full px-3 py-1">Live</span></div>
+              </div>
+            </div>
           </div>
         </div>
-        <div className="bg-white text-[#252525] rounded-2xl p-5">
-          <div className="text-xs font-bold tracking-widest">VEL OX DX</div>
-          <div className="grid grid-cols-3 gap-4 mt-4 text-xs">
-            <div><div className="font-semibold">Explore</div><a className="block hover:underline" href="#deployments">Deployments</a><a className="block hover:underline" href="#device">Device</a><a className="block hover:underline" href="#backend">Backend</a></div>
-            <div><div className="font-semibold">Direct</div><a className="block hover:underline" href="mailto:hello@veloxdx.health">Email</a><Link className="block hover:underline" to="/dashboard">Dashboard</Link><a className="block hover:underline" href="/backend/README.md">Docs</a></div>
-            <div><div className="font-semibold">Stack</div><div>ESP32</div><div>Laravel 11</div><div>React + Recharts</div></div>
+      </section>
+
+      <section id="how" className="max-w-[1360px] mx-auto px-6 md:px-8 mt-12">
+        <div className="bg-white border border-black rounded-[36px] p-8 md:p-12">
+          <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-start">
+            <div>
+              <div className="text-xs font-black tracking-widest">HOW IT WORKS</div>
+              <h2 className="font-black tracking-tighter leading-[0.85] text-[44px] md:text-[62px] mt-3" style={{fontFamily:'"Mona Sans", sans-serif', letterSpacing:'-2.8px', fontWeight:900}}>
+                <span className="block">Results you</span>
+                <span className="block bg-[#e0fd72] inline-block px-3 border border-black rounded-xl rotate-[-0.5deg]">can act on</span>
+                <span className="block">immediately</span>
+              </h2>
+              <p className="mt-6 text-[16px] leading-relaxed text-[#252525]/70 max-w-[52ch]">From strip to Ministry report in three steps. No lab, no delay, no lost records — even when the network is down.</p>
+              <div className="mt-8 flex gap-4">
+                <Link to="/dashboard" className="bg-[#252525] text-white rounded-full px-7 py-3.5 text-base font-bold hover:bg-black transition">Explore live dashboard</Link>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 gap-4">
+              <div className="bg-[#f5f3ea] border border-black rounded-[24px] p-6 flex gap-5">
+                <div className="w-12 h-12 rounded-full bg-[#252525] text-white grid place-items-center font-black text-xl shrink-0">1</div>
+                <div><div className="font-bold">Place strip & close lid</div><div className="text-sm text-black/60 mt-1">High-CRI white LED illuminates uniformly. Light-tight chamber eliminates ambient skew.</div></div>
+              </div>
+              <div className="bg-[#bbdafe] border border-black rounded-[24px] p-6 flex gap-5">
+                <div className="w-12 h-12 rounded-full bg-[#252525] text-white grid place-items-center font-black text-xl shrink-0">2</div>
+                <div><div className="font-bold">Auto-scan 10 pads in 8 seconds</div><div className="text-sm text-black/60 mt-1">28BYJ-48 stepper moves 512 steps/pad, TCS34725 reads R/G/B/C per pad.</div></div>
+              </div>
+              <div className="bg-[#e0fd72] border border-black rounded-[24px] p-6 flex gap-5">
+                <div className="w-12 h-12 rounded-full bg-[#252525] text-white grid place-items-center font-black text-xl shrink-0">3</div>
+                <div><div className="font-bold">Store, classify, sync</div><div className="text-sm text-black/60 mt-1">Nearest RGB match → Negative/Trace/+/++/+++ → queue → SD fallback → Ministry CSV.</div></div>
+              </div>
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-6 mt-10">
+            <div className="bg-[#fedcdd] border border-black rounded-[24px] p-8 text-center"><div className="font-black text-4xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>40+</div><div className="text-sm font-bold tracking-widest mt-2">CLINICS PILOTED</div><div className="text-sm text-black/60 mt-2">Across Gombe, single-CHC to mobile outreaches</div></div>
+            <div className="bg-[#bbdafe] border border-black rounded-[24px] p-8 text-center"><div className="font-black text-4xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>11</div><div className="text-sm font-bold tracking-widest mt-2">LGAs MAPPED</div><div className="text-sm text-black/60 mt-2">Dummy GPS ready for real clinic coordinates</div></div>
+            <div className="bg-[#f3ea9a] border border-black rounded-[24px] p-8 text-center"><div className="font-black text-4xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>8s</div><div className="text-sm font-bold tracking-widest mt-2">MEDIAN READ</div><div className="text-sm text-black/60 mt-2">LED warmup 120ms, integration 154ms</div></div>
           </div>
         </div>
-      </div>
-      <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap justify-between gap-4 text-[11px] text-white/60">
-        <span>© 2026 VeloxDx — Adapted from Creatiie.framer.website UI/UX. Tokens #f5f3ea/#e0fd72/#252525, Mona Sans 900.</span>
-        <span className="flex gap-4"><a href="#" className="hover:underline">Privacy</a><a href="#" className="hover:underline">Terms</a></span>
-      </div>
-    </div>
-  </div>
-  <div className="text-center text-[11px] text-[#252525]/40 py-4">Made without Framer bundles — Mona Sans + Tailwind + grid image + doodle SVGs.</div>
-</footer>
+      </section>
+
+      <section className="max-w-[1360px] mx-auto px-6 md:px-8 mt-8" id="specs">
+        <div className="bg-[#f5f3ea] border border-black rounded-[36px] p-8 md:p-10">
+          <div className="flex items-center gap-3 text-xs font-black tracking-widest"><span className="w-2 h-2 bg-[#e0fd72] border border-black rounded-full"></span> DEVICE & BACKEND</div>
+          <h3 className="font-black text-3xl md:text-4xl tracking-tighter mt-3" style={{fontFamily:'"Mona Sans", sans-serif'}}>Everything you need to run a rural lab</h3>
+          <div className="grid md:grid-cols-3 gap-6 mt-8">
+            <div className="bg-white border border-black rounded-[24px] overflow-hidden"><img src="/assets/hero-1.png" alt="Device" className="h-56 w-full object-cover border-b border-black" /><div className="p-6"><div className="text-xs font-black tracking-widest">01 — HARDWARE</div><div className="text-lg font-black mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>ESP32 + TCS34725 + 28BYJ-48</div><div className="text-sm text-black/60 mt-2">I2C 21/22, LED 4, Stepper 26/25/33/32, SD 23/19/18/15. 5V motor, 3.3V logic.</div></div></div>
+            <div className="bg-white border border-black rounded-[24px] overflow-hidden"><img src="/assets/hero-2.png" alt="Strip" className="h-56 w-full object-cover border-b border-black" /><div className="p-6"><div className="text-xs font-black tracking-widest">02 — FIRMWARE</div><div className="text-lg font-black mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>Color calibration</div><div className="text-sm text-black/60 mt-2">512 steps/pad, clear-normalized RGB Euclidean to Negative … +++ per marker.</div></div></div>
+            <div className="bg-white border border-black rounded-[24px] overflow-hidden"><img src="/assets/clinic.png" alt="Clinic" className="h-56 w-full object-cover border-b border-black" /><div className="p-6"><div className="text-xs font-black tracking-widest">03 — SYNC</div><div className="text-lg font-black mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>Offline-first queue</div><div className="text-sm text-black/60 mt-2">Wi-Fi or SIM800L, SD JSON fallback, retry 15m, unique (device,patient,time).</div></div></div>
+          </div>
+          <div className="mt-8 grid md:grid-cols-2 gap-6">
+            <div className="bg-white border border-black rounded-[24px] p-6"><div className="font-black">Technical specifications</div><div className="mt-4 grid grid-cols-2 gap-4 text-sm"><div><div className="font-bold">Sensor</div><div className="text-black/60">TCS34725, 154ms, 4× gain</div></div><div><div className="font-bold">Power</div><div className="text-black/60">5V 1A motor, 3.3V logic, common GND</div></div><div><div className="font-bold">Storage</div><div className="text-black/60">MicroSD FAT32, JSON</div></div><div><div className="font-bold">Connectivity</div><div className="text-black/60">Wi-Fi HTTP POST / SIM800L AT</div></div></div></div>
+            <div className="bg-[#e0fd72] border border-black rounded-[24px] p-6"><div className="font-black">For the Ministry</div><div className="mt-4 text-sm text-black/70">Filter by device, LGA, date → paginated table → one-click CSV. Failed jobs visible, retryable. Built for 100+ clinics on `database` queue (or `redis` at scale).</div><Link to="/dashboard" className="inline-block mt-4 bg-[#252525] text-white rounded-full px-6 py-2.5 text-sm font-bold">Open dashboard</Link></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="deployments" className="max-w-[1360px] mx-auto px-6 md:px-8 mt-8">
+        <div className="flex items-end justify-between mb-6">
+          <h3 className="font-black text-3xl md:text-4xl tracking-tighter" style={{fontFamily:'"Mona Sans", sans-serif', letterSpacing:'-1.5px'}}>Where we’re deployed</h3>
+          <span className="text-sm border border-black rounded-full px-4 py-2 bg-white font-bold">3 active pilots</span>
+        </div>
+        <div className="grid md:grid-cols-3 gap-6">
+          <div className="bg-[#fedcdd] border border-black rounded-[32px] overflow-hidden">
+            <div className="h-56 bg-white border-b border-black grid place-items-center p-6"><div className="w-full h-full bg-[#f5f3ea] border border-black rounded-2xl grid place-items-center"><span className="font-black text-xl">Gombe • 40 clinics</span></div></div>
+            <div className="p-6"><div className="font-black text-lg" style={{fontFamily:'"Mona Sans", sans-serif'}}>Gombe State</div><div className="text-sm text-black/60 mt-1">40 PHCs, 1,204 records, 11 LGAs. SD fallback 3.2% of posts.</div><div className="mt-4 flex gap-2"><span className="text-xs bg-white border border-black rounded-full px-3 py-1">Offline 92%</span><span className="text-xs bg-[#e0fd72] border border-black rounded-full px-3 py-1">Live</span></div></div>
+          </div>
+          <div className="bg-[#bbdafe] border border-black rounded-[32px] overflow-hidden">
+            <div className="h-56 bg-white border-b border-black grid place-items-center p-6"><div className="w-full h-full bg-[#252525] rounded-2xl grid place-items-center text-white font-black">Ghana • 2G</div></div>
+            <div className="p-6"><div className="font-black text-lg" style={{fontFamily:'"Mona Sans", sans-serif'}}>Northern Region</div><div className="text-sm text-black/60 mt-1">SIM800L batch POST, duplicate-safe unique key.</div><div className="mt-4 flex gap-2"><span className="text-xs bg-white border border-black rounded-full px-3 py-1">SIM800L</span><span className="text-xs bg-white border border-black rounded-full px-3 py-1">Batch</span></div></div>
+          </div>
+          <div className="bg-[#e2dcfd] border border-black rounded-[32px] overflow-hidden">
+            <div className="h-56 bg-white border-b border-black grid place-items-center p-6"><div className="w-full h-full bg-white border-2 border-black rounded-2xl grid place-items-center font-mono text-sm">Negative → +++</div></div>
+            <div className="p-6"><div className="font-black text-lg" style={{fontFamily:'"Mona Sans", sans-serif'}}>Lab validation</div><div className="text-sm text-black/60 mt-1">RGB Euclidean per-pad, 5-band thresholds.</div><div className="mt-4 flex gap-2"><span className="text-xs bg-white border border-black rounded-full px-3 py-1">Lab</span><span className="text-xs bg-[#c7f8d9] border border-black rounded-full px-3 py-1">Validated</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="max-w-[1360px] mx-auto px-6 md:px-8 mt-8">
+        <div className="bg-[#252525] text-white rounded-[36px] p-8 md:p-10 border border-black">
+          <div className="flex flex-wrap gap-2 text-xs tracking-widest opacity-60 font-black"><span>CAPABILITIES</span></div>
+          <h3 className="font-black text-4xl md:text-5xl leading-none mt-3" style={{fontFamily:'"Mona Sans", sans-serif'}}>Everything to run screening at scale</h3>
+          <div className="grid md:grid-cols-5 gap-4 mt-8 text-sm">
+            <div className="bg-[#fedcdd] text-[#252525] rounded-[24px] p-6 border border-black"><div className="text-xs font-black">01</div><div className="font-black mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>Device</div><div className="text-sm text-black/60 mt-1">ESP32 firmware, LED timing, stepper control.</div></div>
+            <div className="bg-[#bbdafe] text-[#252525] rounded-[24px] p-6 border border-black"><div className="text-xs font-black">02</div><div className="font-black mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>Calibration</div><div className="text-sm text-black/60 mt-1">Per-marker tables, clear-normalized.</div></div>
+            <div className="bg-[#e0fd72] text-[#252525] rounded-[24px] p-6 border border-black"><div className="text-xs font-black">03</div><div className="font-black mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>Sync</div><div className="text-sm text-black/60 mt-1">Queue, 3× backoff, SD fallback.</div></div>
+            <div className="bg-[#f3ea9a] text-[#252525] rounded-[24px] p-6 border border-black"><div className="text-xs font-black">04</div><div className="font-black mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>Dashboard</div><div className="text-sm text-black/60 mt-1">Filter, sort, CSV for Ministry.</div></div>
+            <div className="bg-[#c7f8d9] text-[#252525] rounded-[24px] p-6 border border-black"><div className="text-xs font-black">05</div><div className="font-black mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>Training</div><div className="text-sm text-black/60 mt-1">LGA workshops + drills.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="max-w-[1360px] mx-auto px-6 md:px-8 mt-8">
+        <div className="flex items-center gap-3 text-xs font-black tracking-widest"><span className="w-3 h-3 bg-[#e0fd72] border border-black rounded-full"></span> TESTIMONIALS</div>
+        <h3 className="font-black text-3xl md:text-4xl tracking-tighter mt-3" style={{fontFamily:'"Mona Sans", sans-serif'}}>Trusted by frontline teams</h3>
+        <div className="grid md:grid-cols-3 gap-6 mt-6">
+          <div className="bg-[#fedcdd] border border-black rounded-[32px] p-8"><div className="text-sm font-black">Ayesha K. — CHO, Yamaltu</div><div className="text-[17px] leading-snug mt-3 font-medium">“We used to guess the color. Now we have a record that the next shift trusts.”</div><div className="text-xs text-black/60 mt-4">312 tests • Yamaltu PHC</div></div>
+          <div className="bg-[#e2dcfd] border border-black rounded-[32px] p-8"><div className="text-sm font-black">Daniel R. — Lab Lead</div><div className="text-[17px] leading-snug mt-3 font-medium">“Sync just works. Even on 2G the queue clears when Wi-Fi returns.”</div><div className="text-xs text-black/60 mt-4">Northern Region pilot</div></div>
+          <div className="bg-[#c7f8d9] border border-black rounded-[32px] p-8"><div className="text-sm font-black">Sarah M. — Ministry</div><div className="text-[17px] leading-snug mt-3 font-medium">“One filter, one CSV. Our monthly report went from days to minutes.”</div><div className="text-xs text-black/60 mt-4">Gombe State MOH</div></div>
+        </div>
+      </section>
+
+      <section id="faqs" className="max-w-[1360px] mx-auto px-6 md:px-8 mt-8">
+        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-8 bg-white border border-black rounded-[36px] p-8 md:p-10">
+          <div>
+            <div className="text-xs font-black tracking-widest">QUESTIONS</div>
+            <h3 className="font-black text-[40px] leading-none tracking-tighter mt-3" style={{fontFamily:'"Mona Sans", sans-serif'}}>What you need<br/>to start</h3>
+            <p className="text-sm text-black/60 mt-4 max-w-[36ch]">Everything for a one-week pilot: one strip per band, LGA list, one API key.</p>
+          </div>
+          <div className="space-y-3">
+            <details className="border border-black rounded-2xl p-5 bg-[#f5f3ea] open:bg-white"><summary className="font-bold cursor-pointer">What can you screen?</summary><p className="text-sm text-black/70 mt-3">10-parameter urine strips today. Swap calibration tables for other chemistries.</p></details>
+            <details className="border border-black rounded-2xl p-5"><summary className="font-bold cursor-pointer">What do you need from us?</summary><p className="text-sm text-black/70 mt-3">One sample strip per result band, your LGA list, and one device API key.</p></details>
+            <details className="border border-black rounded-2xl p-5"><summary className="font-bold cursor-pointer">How fast is deployment?</summary><p className="text-sm text-black/70 mt-3">Flash ESP32, seed devices, run queue:work — pilot in a week. SD covers gaps.</p></details>
+            <details className="border border-black rounded-2xl p-5"><summary className="font-bold cursor-pointer">Does it work offline?</summary><p className="text-sm text-black/70 mt-3">Yes. Writes to SD as timestamped JSON, retries every 15 minutes, marks synced on success.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <footer id="footer" className="mt-8">
+        <div className="max-w-[1360px] mx-auto px-6 md:px-8">
+          <div className="bg-[#252525] text-white rounded-[36px] p-8 md:p-12 border border-black">
+            <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-10">
+              <div>
+                <h3 className="font-black text-[42px] md:text-[56px] leading-[0.85] tracking-tighter" style={{fontFamily:'"Mona Sans", sans-serif'}}>Let's run<br/>a pilot <span className="text-[#e0fd72]">in your LGA</span></h3>
+                <p className="text-base text-white/70 mt-4 max-w-[48ch]">From strip to Ministry CSV in minutes. Let’s make every test count.</p>
+                <div className="flex flex-wrap gap-4 mt-8">
+                  <a href="mailto:hello@veloxdx.health" className="bg-[#e0fd72] text-[#252525] border border-black rounded-full px-8 py-4 text-base font-black">hello@veloxdx.health — let's talk</a>
+                  <Link to="/dashboard" className="border border-white rounded-full px-8 py-4 text-base font-bold">Open dashboard</Link>
+                </div>
+              </div>
+              <div className="bg-white text-[#252525] rounded-[32px] p-8">
+                <div className="text-xs font-black tracking-widest">VEL OX DX</div>
+                <div className="grid grid-cols-3 gap-6 mt-6 text-sm">
+                  <div><div className="font-black">Explore</div><a className="block hover:underline mt-2" href="#deployments">Deployments</a><a className="block hover:underline" href="#specs">Specs</a><a className="block hover:underline" href="#how">How it works</a></div>
+                  <div><div className="font-black">Direct</div><a className="block hover:underline mt-2" href="mailto:hello@veloxdx.health">Email</a><Link className="block hover:underline" to="/dashboard">Dashboard</Link><a className="block hover:underline" href="/backend/README.md">Docs</a></div>
+                  <div><div className="font-black">Stack</div><div className="mt-2">ESP32</div><div>Laravel 11</div><div>React</div></div>
+                </div>
+              </div>
+            </div>
+            <div className="mt-10 pt-6 border-t border-white/10 flex flex-wrap justify-between gap-4 text-xs text-white/60">
+              <span>© 2026 VeloxDx — Portable diagnostics for rural clinics. All rights reserved.</span>
+              <span className="flex gap-6"><a href="#" className="hover:underline">Privacy</a><a href="#" className="hover:underline">Terms</a></span>
+            </div>
+          </div>
+        </div>
+        <div className="text-center text-xs text-black/40 py-6">Mona Sans • Tailwind • Professional health system</div>
+      </footer>
     </div>
   )
 }
