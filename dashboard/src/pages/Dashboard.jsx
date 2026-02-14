@@ -5,6 +5,7 @@ import TableView from '../components/TableView'
 import SummaryView from '../components/SummaryView'
 import MapView from '../components/MapView'
 import ExportCSV from '../components/ExportCSV'
+import { Link } from 'react-router-dom'
 
 export default function Dashboard(){
   const [filters, setFilters] = useState({})
@@ -13,19 +14,17 @@ export default function Dashboard(){
   const [data, setData] = useState({data:[], current_page:1, last_page:1, total:0})
   const [loading, setLoading] = useState(false)
   const [useMock, setUseMock] = useState(false)
-  const [allRows, setAllRows] = useState([]) // for summary/map/export on current filter (fetch all pages client-side simple)
+  const [allRows, setAllRows] = useState([])
 
   const load = async (p=page)=>{
     setLoading(true)
     try{
       const res = await fetchDiagnostics({...filters, page:p, per_page:15})
       setData(res)
-      // naive: also fetch up to 200 for summary (if you have many records, add a /api/diagnostics/summary endpoint)
       const all = await fetchDiagnostics({...filters, page:1, per_page:200})
       setAllRows(all.data||all)
       setUseMock(false)
     }catch(e){
-      // fallback to mock for demo without backend
       const mock = mockDiagnostics(80).filter(r=>{
         if(filters.device_id && !r.device_id.includes(filters.device_id)) return false
         if(filters.lga && !r.lga.toLowerCase().includes(filters.lga.toLowerCase())) return false
@@ -46,27 +45,41 @@ export default function Dashboard(){
   const [tab, setTab] = useState('table')
 
   return (
-    <div className="min-h-screen">
-      <header className="sticky top-0 z-10 bg-white border-b">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-          <div>
-            <h1 className="font-bold text-slate-900">VeloxDx Dashboard</h1>
-            <p className="text-xs text-slate-500">Gombe State • Ministry of Health • React + Tailwind + Recharts</p>
+    <div className="relative bg-[#f5f3ea] text-[#252525] min-h-screen overflow-x-hidden" style={{fontFamily:'"Mona Sans","Mona Sans Placeholder",sans-serif'}}>
+      {/* same grid + doodles as landing */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10" style={{backgroundImage:'url(https://framerusercontent.com/images/eOYxEIuj9eit1MkxUJQwRtgpmw.png?width=4320&height=4320)', backgroundRepeat:'repeat', backgroundPosition:'left top', backgroundSize:'2160px auto', opacity:0.45}} />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <svg className="absolute left-[-20px] top-[72px] w-[126px] h-[97px] opacity-[0.08]" viewBox="0 0 126 97" fill="none"><path d="M12 80 Q 40 10  90  30 T 118 70" stroke="black" strokeWidth="1.2" strokeLinecap="round"/></svg>
+        <svg className="absolute right-[-10px] top-[120px] w-[167px] h-[148px] opacity-[0.06]" viewBox="0 0 167 148"><ellipse cx="83" cy="74" rx="82" ry="74" fill="none" stroke="black" strokeWidth="1"/></svg>
+        <div className="absolute inset-0" style={{backgroundImage:'linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px)', backgroundSize:'80px 80px'}} />
+      </div>
+
+      <nav className="sticky top-0 z-40 bg-[#f5f3ea]/80 backdrop-blur border-b border-black/10">
+        <div className="max-w-[1240px] mx-auto px-4 md:px-6 py-3 flex items-center justify-between gap-4">
+          <Link to="/" className="font-black text-[22px] tracking-tighter" style={{letterSpacing:'-1.2px'}}>VeloxDx<span className="align-super text-[10px]">®</span></Link>
+          <div className="hidden md:flex items-center gap-1 text-[12px] font-medium">
+            <Link to="/" className="px-3 py-1.5 hover:underline">Home</Link>
+            <span className="px-3 py-1.5 bg-[#252525] text-white rounded-full">Dashboard</span>
           </div>
-          <div className="flex gap-2">
-            <span className="text-xs px-2 py-1 bg-emerald-50 border rounded">API: {import.meta.env.VITE_API_URL || '/api'}</span>
-            {useMock && <span className="text-xs px-2 py-1 bg-amber-50 border-amber-200 border rounded">mock data</span>}
+          <div className="flex items-center gap-2">
+            <span className="hidden sm:inline text-[11px] border border-black rounded-full px-3 py-1 bg-white">Gombe State • Ministry</span>
+            <span className="text-xs px-2 py-1 bg-white border border-black rounded-full">{useMock ? 'mock data' : `API ${import.meta.env.VITE_API_URL || '/api'}`}</span>
           </div>
         </div>
-      </header>
+      </nav>
 
-      <main className="max-w-6xl mx-auto px-4 py-6 space-y-6">
+      <main className="max-w-[1240px] mx-auto px-4 md:px-6 py-6 space-y-6">
+        <div>
+          <h1 className="font-black text-[36px] md:text-[44px] tracking-tighter leading-none" style={{letterSpacing:'-2.6px', fontWeight:900}}>Dashboard</h1>
+          <p className="text-sm text-black/60 mt-1">Filter, sort, export — Creatiie grids, lime #e0fd72, Mona Sans.</p>
+        </div>
+
         <Filters value={filters} onChange={setFilters} />
 
         <div className="flex items-center justify-between">
-          <div className="flex gap-1 bg-slate-100 p-1 rounded-lg">
+          <div className="flex gap-1 bg-white p-1 rounded-full border border-black">
             {tabs.map(t=> (
-              <button key={t} onClick={()=>setTab(t)} className={`text-sm px-3 py-1.5 rounded capitalize ${tab===t ? 'bg-white shadow border' : 'text-slate-600'}`}>{t}</button>
+              <button key={t} onClick={()=>setTab(t)} className={`text-sm px-4 py-1.5 rounded-full capitalize font-medium ${tab===t ? 'bg-[#252525] text-white' : 'text-black/60 hover:bg-[#f5f3ea]'}`}>{t}</button>
             ))}
           </div>
           <ExportCSV rows={allRows} filters={filters} />
@@ -79,7 +92,7 @@ export default function Dashboard(){
         {tab==='map' && <MapView rows={allRows} />}
       </main>
 
-      <footer className="max-w-6xl mx-auto px-4 py-6 text-xs text-slate-400">Inertia variant: wrap this Dashboard as <code>resources/js/Pages/Dashboard.jsx</code> and return <code>Inertia::render('Dashboard', ['records' =&gt; DiagnosticRecord::paginate()])</code> from Laravel. This standalone Vite build proxies <code>/api</code> to Laravel at :8000.</footer>
+      <footer className="max-w-[1240px] mx-auto px-4 py-6 text-xs text-black/40 text-center">One design system: cream #f5f3ea, lime #e0fd72, ink #252525, Mona Sans 900 — landing + dashboard share same tokens.</footer>
     </div>
   )
 }

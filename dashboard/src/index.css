@@ -1,4 +1,14 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-body { font-family: ui-sans, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+
+/* Creatiie exact tokens */
+:root{ --cream:#f5f3ea; --lime:#e0fd72; --ink:#252525; }
+html,body{ background: var(--cream); }
+body { font-family: "Mona Sans","Mona Sans Placeholder",sans-serif; color: var(--ink); -webkit-font-smoothing:antialiased; }
+.mono{font-family:ui-monospace,Menlo,monospace}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-0.6deg)}50%{transform:translateY(-6px) rotate(-0.6deg)}}
+@keyframes inUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.animate-in{animation:inUp .6s both}
+.float{animation:float 6s ease-in-out infinite}
