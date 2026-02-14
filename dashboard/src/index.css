@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Creatiie exact tokens */
+/* VeloxDx tokens — cream/lime/ink + pastels */
 :root{ --cream:#f5f3ea; --lime:#e0fd72; --ink:#252525; }
 html,body{ background: var(--cream); }
 body { font-family: "Mona Sans","Mona Sans Placeholder",sans-serif; color: var(--ink); -webkit-font-smoothing:antialiased; }
