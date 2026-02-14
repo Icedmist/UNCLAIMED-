@@ -6,3 +6,5 @@ backend/.env
 backend/storage/logs/*
 !backend/storage/logs/.gitkeep
 backend/node_modules/
+dashboard/node_modules/
+dashboard/dist/
