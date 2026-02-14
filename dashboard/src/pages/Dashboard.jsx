@@ -79,7 +79,7 @@ export default function Dashboard(){
         {tab==='map' && <MapView rows={allRows} />}
       </main>
 
-      <footer className="max-w-6xl mx-auto px-4 py-6 text-xs text-slate-400">Inertia variant: wrap this Dashboard as <code>resources/js/Pages/Dashboard.jsx</code> and return <code>Inertia::render('Dashboard', ['records'=>DiagnosticRecord::paginate()])</code> from Laravel. This standalone Vite build proxies <code>/api</code> to Laravel at :8000.</footer>
+      <footer className="max-w-6xl mx-auto px-4 py-6 text-xs text-slate-400">Inertia variant: wrap this Dashboard as <code>resources/js/Pages/Dashboard.jsx</code> and return <code>Inertia::render('Dashboard', ['records' =&gt; DiagnosticRecord::paginate()])</code> from Laravel. This standalone Vite build proxies <code>/api</code> to Laravel at :8000.</footer>
     </div>
   )
 }
