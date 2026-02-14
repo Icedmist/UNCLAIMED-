@@ -58,13 +58,7 @@ export default function Landing(){
         <div className="flex-1 bg-[#c7f8d9] border border-black rounded-[20px] p-3 flex flex-col hover:-translate-y-1 transition -rotate-[0.5deg]">
           <div className="flex justify-between text-[10px] font-medium"><span>TCS34725</span><span>2026</span></div>
           <div className="flex-1 grid place-items-center py-4">
-            <div className="w-full aspect-[4/2.8] bg-gradient-to-br from-[#252525] to-[#525252] rounded-2xl border border-black flex items-center justify-center text-white">
-              <div className="text-center">
-                <div className="text-[11px] tracking-widest opacity-60">VELOX_GMB_01</div>
-                <div className="font-black text-2xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>28BYJ-48</div>
-                <div className="text-[10px] mono">R:182 G:156 B:118 C:420</div>
-              </div>
-            </div>
+            <img src="/assets/hero-1.png" alt="VeloxDx field unit" className="w-full aspect-[4/2.8] object-cover rounded-2xl border border-black" />
           </div>
           <div className="flex justify-between items-center">
             <span className="text-[11px] font-semibold">Sunoma field unit</span>
@@ -74,7 +68,7 @@ export default function Landing(){
         <div className="w-[42%] hidden md:flex flex-col gap-4">
           <div className="bg-[#fedcdd] border border-black rounded-[20px] p-3 hover:-translate-y-1 transition rotate-[0.7deg]">
             <div className="text-[10px] flex justify-between"><span>Figma</span><span>2026</span></div>
-            <div className="h-28 mt-2 bg-white rounded-xl border border-black grid place-items-center text-[11px]">Strip map preview</div>
+            <img src="/assets/hero-2.png" alt="Strip map" className="h-28 mt-2 w-full object-cover rounded-xl border border-black" />
             <div className="text-[11px] font-semibold mt-2">Krem calibration</div>
             <a className="text-[11px] underline">View case study</a>
           </div>
@@ -89,7 +83,7 @@ export default function Landing(){
         <div className="flex-1">
           <div className="text-[10px] flex justify-between"><span>ESP32-WROOM-32</span><span>2026</span></div>
           <div className="mt-3 flex gap-2">
-            <div className="flex-1 h-28 bg-white border border-black rounded-xl grid place-items-center text-xs">WaxyWeb → Biliri LGA dashboard</div>
+            <img src="/assets/clinic.png" alt="Clinic" className="flex-1 h-28 w-full object-cover rounded-xl border border-black" />
             <div className="hidden md:block flex-1 h-28 bg-[#e0fd72] border border-black rounded-xl grid place-items-center text-xs font-medium">Ministry CSV export</div>
           </div>
           <div className="flex justify-between mt-3 text-[11px]"><span className="font-semibold">WaxyWeb — Gombe MOH</span><a className="underline">View case study</a></div>
@@ -120,6 +114,23 @@ export default function Landing(){
         <div className="bg-[#f3ea9a] border border-black rounded-2xl p-4 hover:-translate-y-0.5 transition"><div className="font-black text-3xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>8s</div><div className="text-xs font-medium">Median read time</div><div className="text-[11px] text-[#252525]/60 mt-1">LED timing + clear-normalized.</div></div>
         <div className="col-span-3 bg-[#c7f8d9] text-[#252525] rounded-2xl p-4 flex items-center justify-between border border-black"><div><div className="text-xs opacity-60">Responsive • Offline-first</div><div className="font-semibold text-sm">Works on 2G, syncs on Wi-Fi</div></div><div className="text-2xl">↗</div></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section className="max-w-[1240px] mx-auto px-4 md:px-6 mt-6">
+  <div className="bg-[#f5f3ea] border border-black rounded-[28px] p-6 md:p-8">
+    <div className="flex items-center gap-2 text-[11px] font-bold tracking-widest"><span className="w-2 h-2 bg-[#e0fd72] border border-black rounded-full"></span> MORE INFO — SESMAS IMAGES</div>
+    <h3 className="font-black text-2xl md:text-3xl tracking-tighter mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>Pulled from project assets</h3>
+    <p className="text-sm text-black/60 mt-2 max-w-[60ch]">Real field photos from <code>landing/assets</code> (hero-1, hero-2, clinic) — originally framerusercontent, now local. Replace with your SESMAS repo images by copying to <code>dashboard/public/assets</code> and <code>landing/assets</code>.</p>
+    <div className="grid md:grid-cols-3 gap-4 mt-6">
+      <div className="bg-white border border-black rounded-[20px] overflow-hidden"><img src="/assets/hero-1.png" alt="Device closeup" className="h-48 w-full object-cover border-b border-black" /><div className="p-3"><div className="text-xs font-bold">01 — Device</div><div className="text-sm font-semibold">ESP32 + TCS34725 + 28BYJ-48</div><div className="text-xs text-black/60">High-CRI LED timing, 5V motor rail, 3.3V logic.</div></div></div>
+      <div className="bg-white border border-black rounded-[20px] overflow-hidden"><img src="/assets/hero-2.png" alt="Strip" className="h-48 w-full object-cover border-b border-black" /><div className="p-3"><div className="text-xs font-bold">02 — Strip</div><div className="text-sm font-semibold">10-parameter urine, 512 steps/pad</div><div className="text-xs text-black/60">512 steps ≈ 45°, tuned per LGA.</div></div></div>
+      <div className="bg-white border border-black rounded-[20px] overflow-hidden"><img src="/assets/clinic.png" alt="Clinic" className="h-48 w-full object-cover border-b border-black" /><div className="p-3"><div className="text-xs font-bold">03 — Clinic</div><div className="text-sm font-semibold">Gombe PHC, offline SD fallback</div><div className="text-xs text-black/60">Unsynced JSON retried every 15 min.</div></div></div>
+    </div>
+    <div className="mt-6 grid md:grid-cols-2 gap-4 text-sm">
+      <div className="bg-white border border-black rounded-2xl p-4"><div className="font-bold">Specs</div><ul className="mt-2 text-xs space-y-1 text-black/70"><li>• I2C SDA 21 SCL 22, LED 4, Stepper 26/25/33/32, SD 23/19/18/15</li><li>• Integration 154ms Gain 4×, warmup 120ms</li><li>• JSON via WiFi/SIM800L, SD FAT32</li></ul></div>
+      <div className="bg-[#e0fd72] border border-black rounded-2xl p-4"><div className="font-bold">Workflow</div><ol className="mt-2 text-xs space-y-1 text-black/70 list-decimal list-inside"><li>Move → flash LED → read → store</li><li>Classify via RGB Euclidean</li><li>POST or SD, retry 15m, synced:true</li></ol></div>
     </div>
   </div>
 </section>
