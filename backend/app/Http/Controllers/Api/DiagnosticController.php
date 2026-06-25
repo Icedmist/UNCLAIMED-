@@ -45,6 +45,39 @@ class DiagnosticController extends Controller
 
         $errors = [];
         foreach ($records as $idx => $rec) {
+            // Normalization for firmware builds sending results dictionary { marker: { label, raw } }
+            if (!isset($rec['markers']) && isset($rec['results']) && is_array($rec['results'])) {
+                $extracted = [];
+                foreach ($rec['results'] as $marker => $val) {
+                    if (is_array($val) && isset($val['label'])) {
+                        $extracted[$marker] = (string)$val['label'];
+                    } elseif (is_string($val)) {
+                        $extracted[$marker] = $val;
+                    }
+                }
+                $rec['markers'] = $extracted;
+            }
+
+            // Normalize timestamp if provided as epoch timestamp or ISO 8601
+            if (isset($rec['timestamp'])) {
+                try {
+                    if (is_numeric($rec['timestamp'])) {
+                        $rec['timestamp'] = date('Y-m-d H:i:s', (int)$rec['timestamp']);
+                    } else {
+                        $rec['timestamp'] = \Carbon\Carbon::parse($rec['timestamp'])->format('Y-m-d H:i:s');
+                    }
+                } catch (\Throwable $e) {
+                    // Let validator catch invalid timestamp formats
+                }
+            }
+
+            // Normalize alias
+            if (isset($rec['clinic_lga']) && !isset($rec['lga'])) {
+                $rec['lga'] = $rec['clinic_lga'];
+            }
+
+            $records[$idx] = $rec;
+
             $v = Validator::make($rec, $rules);
             if ($v->fails()) {
                 $errors[$idx] = $v->errors()->toArray();
@@ -63,8 +96,6 @@ class DiagnosticController extends Controller
         // }
 
         foreach ($records as $rec) {
-            // Normalize alias
-            if (isset($rec['clinic_lga']) && !isset($rec['lga'])) $rec['lga'] = $rec['clinic_lga'];
             ProcessDiagnosticPayload::dispatch($rec)->onQueue('default');
         }
 

@@ -42,18 +42,24 @@ static const float STEPPER_ACCEL     = 400.0f;
 // --- Sensor ---
 static const uint16_t LED_WARMUP_MS = 120; // LED on -> sensor stable
 
+// --- Timekeeping (NTP) ---
+static const char* NTP_SERVER = "pool.ntp.org";
+static const long  GMT_OFFSET_SEC = 3600;        // UTC+1 (West Africa Time / WAT)
+static const int   DAYLIGHT_OFFSET_SEC = 0;
+
 // --- Connectivity ---
 static const char* WIFI_SSID = "YOUR_SSID";
 static const char* WIFI_PASS = "YOUR_PASSWORD";
-static const char* ENDPOINT_URL = "http://your-server.com/api/v1/results";
+static const char* ENDPOINT_URL = "http://192.168.1.100:8000/api/diagnostics";
 // Set to true to use SIM800L/TinyGSM instead of WiFi for HTTP POST
 #define USE_TINYGSM 0
 
 // --- Store-and-forward ---
 static const unsigned long RETRY_INTERVAL_MS = 15UL * 60UL * 1000UL; // 15 minutes
 
-// --- Device identity ---
-static const char* DEVICE_ID = "VeloxDx-001";
+// --- Device identity & Authentication ---
+static const char* DEVICE_ID = "VELOX_GMB_01";
+static const char* DEVICE_API_KEY = "velox-gmb-01-secret-CHANGE_ME";
 
 // --- Calibration : neutral placeholder --- 
 // Replace with your chemistry-specific table. Each entry is closest RGB match.

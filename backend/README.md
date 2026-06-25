@@ -42,6 +42,6 @@ php artisan serve
 ## API
 
 - `POST /api/diagnostics` — per-device API key via `X-Device-Key: <key>` or `Authorization: Bearer <key>`. Accepts single object or array (batch). Validates shape, dispatches `ProcessDiagnosticPayload` per record, returns 202.
-- `GET /api/diagnostics?device_id=VELOX_GMB_01&from=2026-08-01&to=2026-08-31&lga=Banjul&per_page=20` — paginated, filterable.
+- `GET /api/diagnostics?device_id=VELOX_GMB_01&from=2026-08-01&to=2026-08-31&lga=Gombe&per_page=20` — paginated, filterable.
 - `GET /api/failures` — admin view of `failed_jobs` (add auth gate in production).
 - `POST /api/failures/{id}/retry` — retry one failed job.

@@ -7,6 +7,7 @@
 #include <SPI.h>
 #include <WiFi.h>
 #include <HTTPClient.h>
+#include <time.h>
 
 #if USE_TINYGSM
 #define TINY_GSM_MODEM_SIM800
@@ -28,7 +29,9 @@ AccelStepper stepper(AccelStepper::HALF4WIRE, PIN_STEP_IN1, PIN_STEP_IN3, PIN_ST
 
 struct SensorReading {
   uint16_t r, g, b, c;
-  bool valid = false;
+  bool valid;
+  SensorReading(uint16_t _r = 0, uint16_t _g = 0, uint16_t _b = 0, uint16_t _c = 0, bool _v = false)
+      : r(_r), g(_g), b(_b), c(_c), valid(_v) {}
 };
 
 SensorReading padReadings[NUM_PADS];
@@ -151,6 +154,18 @@ const char* classifyReading(const SensorReading& rd, const CalEntry* table, size
   return bestLabel;
 }
 
+// Helper to get formatted timestamp for backend (Y-m-d H:i:s)
+String getFormattedTimestamp() {
+  struct tm timeinfo;
+  if (getLocalTime(&timeinfo, 500)) {
+    char buf[25];
+    strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", &timeinfo);
+    return String(buf);
+  }
+  // Fallback timestamp if offline/no NTP sync yet
+  return "2026-06-25 10:00:00";
+}
+
 // ============================================================
 // STAGE 6: JSON payload builder
 // ============================================================
@@ -159,17 +174,18 @@ String buildJsonPayload(const char* deviceId, const char* patientId, SensorReadi
   JsonDocument doc;
   doc["device_id"] = deviceId;
   doc["patient_id"] = patientId;
+  doc["timestamp"] = getFormattedTimestamp();
 
-  // timestamp: millis + ISO8601 placeholder. Replace with RTC/NTP in production.
-  // If you have NTP, use time(nullptr) + strftime.
-  doc["timestamp"] = (uint32_t)(millis() / 1000); // seconds since boot - replace with epoch
-  doc["timestamp_iso"] = "2025-12-01T00:00:00Z"; // TODO: NTP/RTC
-
+  // Backend expects 'markers' as key-value pairs of marker => string label
+  JsonObject markers = doc["markers"].to<JsonObject>();
+  // Also preserve detailed results object containing raw RGB reflectance
   JsonObject results = doc["results"].to<JsonObject>();
+
   for (size_t i = 0; i < n && i < (size_t)NUM_PADS; i++) {
     const char* name = (i < sizeof(padNames)/sizeof(padNames[0])) ? padNames[i] : String("pad"+String(i)).c_str();
     const char* label = classifyReading(readings[i], calTable, CAL_TABLE_SIZE);
-    // Store both raw and classified
+    markers[name] = label;
+
     JsonObject m = results[name].to<JsonObject>();
     m["label"] = label;
     JsonObject raw = m["raw"].to<JsonObject>();
@@ -182,8 +198,6 @@ String buildJsonPayload(const char* deviceId, const char* patientId, SensorReadi
 
   String out;
   serializeJson(doc, out);
-  // Pretty for Serial
-  // serializeJsonPretty(doc, Serial);
   return out;
 }
 
@@ -220,6 +234,8 @@ bool initWiFi() {
   Serial.println();
   if (WiFi.status() == WL_CONNECTED) {
     Serial.printf("[WiFi] connected IP %s RSSI %d\n", WiFi.localIP().toString().c_str(), WiFi.RSSI());
+    configTime(GMT_OFFSET_SEC, DAYLIGHT_OFFSET_SEC, NTP_SERVER);
+    Serial.println("[NTP] time sync configured");
     return true;
   }
   Serial.println("[WiFi] failed - will store to SD");
@@ -244,6 +260,7 @@ bool httpPostJson(const String& json) {
   HTTPClient http;
   http.begin(ENDPOINT_URL);
   http.addHeader("Content-Type", "application/json");
+  http.addHeader("X-Device-Key", DEVICE_API_KEY);
   int code = http.POST(json);
   String resp = http.getString();
   Serial.printf("[HTTP] POST %s -> %d %s\n", ENDPOINT_URL, code, resp.c_str());

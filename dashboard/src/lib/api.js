@@ -23,7 +23,7 @@ export async function fetchDiagnostics({ page=1, per_page=15, device_id, lga, fr
 export function mockDiagnostics(n=20){
   const lgas = ["Gombe","Akko","Billiri","Dukku","Funakaye","Kaltungo","Kwami","Nafada","Shongom","Yamaltu/Deba","Balanga"]
   const bands = ["Negative","Trace","+","++","+++"]
-  const devices = ["VELOX_GMB_01","VELOX_GMB_02","VELOX_SEN_01"]
+  const devices = ["VELOX_GMB_01","VELOX_GMB_02","VELOX_GMB_03"]
   const markers = ["creatinine","protein","bilirubin","glucose","pH","blood","ketone"]
   const now = Date.now()
   return Array.from({length:n}, (_,i)=> {

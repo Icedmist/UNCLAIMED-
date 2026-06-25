@@ -11,9 +11,9 @@ class DeviceSeeder extends Seeder
     {
         // Seed per-device API keys for clinics. Print raw keys once — store only hash.
         $devices = [
-            ['VELOX_GMB_01', 'velox-gmb-01-secret-CHANGE_ME', 'Banjul'],
-            ['VELOX_GMB_02', 'velox-gmb-02-secret-CHANGE_ME', 'Kanifing'],
-            ['VELOX_SEN_01', 'velox-sen-01-secret-CHANGE_ME', 'Dakar'],
+            ['VELOX_GMB_01', 'velox-gmb-01-secret-CHANGE_ME', 'Gombe'],
+            ['VELOX_GMB_02', 'velox-gmb-02-secret-CHANGE_ME', 'Akko'],
+            ['VELOX_GMB_03', 'velox-gmb-03-secret-CHANGE_ME', 'Billiri'],
         ];
 
         foreach ($devices as [$id, $raw, $lga]) {
