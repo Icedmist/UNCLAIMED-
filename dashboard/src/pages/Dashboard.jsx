@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { fetchDiagnostics, mockDiagnostics } from '../lib/api'
 import Filters from '../components/Filters'
 import TableView from '../components/TableView'
@@ -77,19 +78,42 @@ export default function Dashboard(){
         <Filters value={filters} onChange={setFilters} />
 
         <div className="flex items-center justify-between">
-          <div className="flex gap-1 bg-white p-1 rounded-full border border-black">
+          <div className="flex gap-1 bg-white p-1 rounded-full border border-black relative">
             {tabs.map(t=> (
-              <button key={t} onClick={()=>setTab(t)} className={`text-sm px-4 py-1.5 rounded-full capitalize font-medium ${tab===t ? 'bg-[#252525] text-white' : 'text-black/60 hover:bg-[#f5f3ea]'}`}>{t}</button>
+              <button
+                key={t}
+                onClick={()=>setTab(t)}
+                className={`relative text-sm px-4 py-1.5 rounded-full capitalize font-medium transition-colors z-10 ${tab===t ? 'text-white' : 'text-black/60 hover:text-black'}`}
+              >
+                {tab === t && (
+                  <motion.div
+                    layoutId="activeTabBadge"
+                    className="absolute inset-0 bg-[#252525] rounded-full -z-10"
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  />
+                )}
+                {t}
+              </button>
             ))}
           </div>
           <ExportCSV rows={allRows} filters={filters} />
         </div>
 
-        {tab==='table' && (
-          <TableView rows={data.data} page={data.current_page||page} lastPage={data.last_page} total={data.total} onPage={setPage} sortAsc={sortAsc} setSortAsc={setSortAsc} loading={loading} />
-        )}
-        {tab==='summary' && <SummaryView rows={allRows} />}
-        {tab==='map' && <MapView rows={allRows} />}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={tab}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+          >
+            {tab==='table' && (
+              <TableView rows={data.data} page={data.current_page||page} lastPage={data.last_page} total={data.total} onPage={setPage} sortAsc={sortAsc} setSortAsc={setSortAsc} loading={loading} />
+            )}
+            {tab==='summary' && <SummaryView rows={allRows} />}
+            {tab==='map' && <MapView rows={allRows} />}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       <footer className="max-w-[1240px] mx-auto px-4 py-6 text-xs text-black/40 text-center">One design system: cream #f5f3ea, lime #e0fd72, ink #252525, Mona Sans 900 — landing + dashboard share same tokens.</footer>
