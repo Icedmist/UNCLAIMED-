@@ -1,7 +1,37 @@
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 
 export default function Landing(){
+  // Universe-level continuous switching of the hero color component
+  const HERO_WORDS = [
+    { text: "Portable", rotate: -1.2, defaultColor: "#bbdafe" },
+    { text: "diagnostics", rotate: 0.9, defaultColor: "#fedcdd" },
+    { text: "for every", rotate: -0.7, defaultColor: "#c7f8d9" },
+    { text: "clinic", rotate: 1.4, defaultColor: "#e0fd72" },
+  ]
+
+  const STRIP_COLORS = [
+    { bg: "#fedcdd", glow: "rgba(254, 220, 221, 0.7)", name: "Rose" },
+    { bg: "#bbdafe", glow: "rgba(187, 218, 254, 0.7)", name: "Sky" },
+    { bg: "#f3ea9a", glow: "rgba(243, 234, 154, 0.7)", name: "Amber" },
+    { bg: "#c7f8d9", glow: "rgba(199, 248, 217, 0.7)", name: "Mint" },
+    { bg: "#e2dcfd", glow: "rgba(226, 220, 253, 0.7)", name: "Violet" },
+    { bg: "#e0fd72", glow: "rgba(224, 253, 114, 0.8)", name: "Lime" },
+  ]
+
+  const [activeWordIdx, setActiveWordIdx] = useState(3) // start on 'clinic'
+  const [activeColorIdx, setActiveColorIdx] = useState(5) // start on '#e0fd72'
+  const [isPaused, setIsPaused] = useState(false)
+
+  useEffect(() => {
+    if (isPaused) return
+    const timer = setInterval(() => {
+      setActiveWordIdx((prev) => (prev + 1) % HERO_WORDS.length)
+      setActiveColorIdx((prev) => (prev + 1) % STRIP_COLORS.length)
+    }, 2200)
+    return () => clearInterval(timer)
+  }, [isPaused, HERO_WORDS.length, STRIP_COLORS.length])
   return (
     <div className="relative bg-[#f5f3ea] text-[#252525] antialiased selection:bg-[#e0fd72] overflow-x-hidden" style={{fontFamily:'"Mona Sans","Mona Sans Placeholder",sans-serif'}}>
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -35,26 +65,114 @@ export default function Landing(){
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="bg-white border border-black rounded-[36px] p-8 md:p-10 lg:p-12 flex flex-col relative overflow-hidden min-h-[560px]"
           >
-            <div className="absolute top-0 left-0 right-0 h-2.5 flex"><span className="flex-1 bg-[#fedcdd]"></span><span className="flex-1 bg-[#bbdafe]"></span><span className="flex-1 bg-[#f3ea9a]"></span><span className="flex-1 bg-[#c7f8d9]"></span><span className="flex-1 bg-[#e2dcfd]"></span><span className="flex-1 bg-[#e0fd72]"></span></div>
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.15, duration: 0.4 }}
-              className="inline-flex items-center gap-2 text-xs font-bold tracking-widest border border-black rounded-full px-4 py-2 w-fit bg-[#f5f3ea] mt-2"
-            >
-              GOMBE STATE • MINISTRY OF HEALTH • PILOT 2026
-            </motion.div>
+            {/* Top Diagnostic Strip - synchronized with headline active color */}
+            <div className="absolute top-0 left-0 right-0 h-2.5 flex overflow-hidden">
+              {STRIP_COLORS.map((c, i) => (
+                <motion.span
+                  key={c.bg}
+                  className="flex-1 cursor-pointer transition-all"
+                  style={{ backgroundColor: c.bg }}
+                  animate={{
+                    opacity: activeColorIdx === i ? 1 : 0.65,
+                    scaleY: activeColorIdx === i ? 1.6 : 1,
+                  }}
+                  transition={{ duration: 0.3 }}
+                  onClick={() => setActiveColorIdx(i)}
+                  title={`Diagnostic Band: ${c.name}`}
+                />
+              ))}
+            </div>
+
+            <div className="flex items-center gap-3 mt-2 flex-wrap">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.15, duration: 0.4 }}
+                className="inline-flex items-center gap-2 text-xs font-bold tracking-widest border border-black rounded-full px-4 py-2 w-fit bg-[#f5f3ea]"
+              >
+                GOMBE STATE • MINISTRY OF HEALTH • PILOT 2026
+              </motion.div>
+              <motion.span
+                animate={{ opacity: isPaused ? 1 : 0.7 }}
+                className="text-[11px] font-semibold text-black/50 hidden sm:inline-flex items-center gap-1.5"
+              >
+                <span className={`w-2 h-2 rounded-full ${isPaused ? 'bg-amber-500' : 'bg-emerald-500 animate-pulse'} inline-block`}></span>
+                {isPaused ? "Focused (click or hover word)" : "Continuous strip cycle"}
+              </motion.span>
+            </div>
+
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25, duration: 0.6 }}
-              className="font-black leading-[0.82] tracking-tighter mt-8"
+              className="font-black leading-[0.84] tracking-tighter mt-8 select-none"
               style={{fontFamily:'"Mona Sans", sans-serif', letterSpacing:'-3px', fontWeight:900}}
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
             >
-              <span className="block text-[52px] md:text-[72px] lg:text-[84px]">Portable</span>
-              <span className="block text-[52px] md:text-[72px] lg:text-[84px]">diagnostics</span>
-              <span className="block text-[52px] md:text-[72px] lg:text-[84px]">for every</span>
-              <span className="block text-[52px] md:text-[72px] lg:text-[84px] bg-[#e0fd72] inline-block px-4 py-1 -rotate-[0.7deg] border border-black rounded-2xl">clinic</span>
+              {HERO_WORDS.map((item, idx) => {
+                const isActive = activeWordIdx === idx
+                const currentColor = STRIP_COLORS[activeColorIdx].bg
+                const currentGlow = STRIP_COLORS[activeColorIdx].glow
+
+                return (
+                  <div
+                    key={item.text}
+                    className="block text-[52px] md:text-[72px] lg:text-[84px] cursor-pointer"
+                    onClick={() => {
+                      setActiveWordIdx(idx)
+                      setActiveColorIdx((prev) => (prev + 1) % STRIP_COLORS.length)
+                    }}
+                    onMouseEnter={() => setActiveWordIdx(idx)}
+                  >
+                    <span className="relative inline-block px-3 md:px-4 py-0.5 md:py-1 my-0.5">
+                      {/* UNIVERSE LEVEL FRAMER MOTION MORPHING PILL */}
+                      {isActive && (
+                        <motion.span
+                          layoutId="heroActiveColorPill"
+                          className="absolute inset-0 border-2 border-black rounded-2xl md:rounded-[24px] pointer-events-none -z-10"
+                          style={{
+                            backgroundColor: currentColor,
+                            rotate: item.rotate,
+                            boxShadow: `0 14px 38px -6px ${currentGlow}, 0 4px 16px 0 rgba(0,0,0,0.08)`,
+                          }}
+                          initial={false}
+                          transition={{
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 26,
+                            mass: 0.85,
+                          }}
+                        >
+                          {/* Cosmic micro-spark badge */}
+                          <motion.span
+                            key={`spark-${activeWordIdx}-${activeColorIdx}`}
+                            initial={{ scale: 0, rotate: -60 }}
+                            animate={{ scale: 1, rotate: 0 }}
+                            exit={{ scale: 0, rotate: 60 }}
+                            transition={{ type: "spring", stiffness: 500, damping: 20 }}
+                            className="absolute -top-2.5 -right-2.5 w-6 h-6 rounded-full bg-[#252525] text-[#e0fd72] text-[10px] font-black flex items-center justify-center border border-black shadow-md"
+                          >
+                            ✦
+                          </motion.span>
+                        </motion.span>
+                      )}
+
+                      <motion.span
+                        animate={{
+                          scale: isActive ? 1.02 : 1,
+                          y: isActive ? -1 : 0,
+                          opacity: isActive ? 1 : 0.82,
+                        }}
+                        transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                        className="relative z-10 block"
+                      >
+                        {item.text}
+                      </motion.span>
+                    </span>
+                  </div>
+                )
+              })}
             </motion.h1>
             <motion.p
               initial={{ opacity: 0 }}
