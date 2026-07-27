@@ -83,23 +83,14 @@ export default function Landing(){
               ))}
             </div>
 
-            <div className="flex items-center gap-3 mt-2 flex-wrap">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.15, duration: 0.4 }}
-                className="inline-flex items-center gap-2 text-xs font-bold tracking-widest border border-black rounded-full px-4 py-2 w-fit bg-[#f5f3ea]"
-              >
-                GOMBE STATE • MINISTRY OF HEALTH • PILOT 2026
-              </motion.div>
-              <motion.span
-                animate={{ opacity: isPaused ? 1 : 0.7 }}
-                className="text-[11px] font-semibold text-black/50 hidden sm:inline-flex items-center gap-1.5"
-              >
-                <span className={`w-2 h-2 rounded-full ${isPaused ? 'bg-amber-500' : 'bg-emerald-500 animate-pulse'} inline-block`}></span>
-                {isPaused ? "Focused (click or hover word)" : "Continuous strip cycle"}
-              </motion.span>
-            </div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.15, duration: 0.4 }}
+              className="inline-flex items-center gap-2 text-xs font-bold tracking-widest border border-black rounded-full px-4 py-2 w-fit bg-[#f5f3ea] mt-2"
+            >
+              GOMBE STATE • MINISTRY OF HEALTH • PILOT 2026
+            </motion.div>
 
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
