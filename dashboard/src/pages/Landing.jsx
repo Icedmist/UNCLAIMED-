@@ -1,6 +1,12 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import AnimatedCounter from '../components/AnimatedCounter'
+import TiltCard from '../components/TiltCard'
+import StripScanner from '../components/StripScanner'
+import LiveTelemetryTicker from '../components/LiveTelemetryTicker'
+import GombeRadarMap from '../components/GombeRadarMap'
+import AnimatedFAQ from '../components/AnimatedFAQ'
 
 export default function Landing(){
   // Universe-level continuous switching of the hero color component
@@ -198,15 +204,21 @@ export default function Landing(){
             </motion.div>
             <div className="mt-10 grid grid-cols-3 gap-4 pt-6 border-t border-black/10">
               <motion.div whileHover={{ y: -3 }}>
-                <div className="font-black text-2xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>40+</div>
+                <div className="font-black text-2xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>
+                  <AnimatedCounter value={40} suffix="+" />
+                </div>
                 <div className="text-xs font-bold tracking-widest opacity-60">CLINICS</div>
               </motion.div>
               <motion.div whileHover={{ y: -3 }}>
-                <div className="font-black text-2xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>11</div>
+                <div className="font-black text-2xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>
+                  <AnimatedCounter value={11} />
+                </div>
                 <div className="text-xs font-bold tracking-widest opacity-60">LGAs</div>
               </motion.div>
               <motion.div whileHover={{ y: -3 }}>
-                <div className="font-black text-2xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>1,204</div>
+                <div className="font-black text-2xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>
+                  <AnimatedCounter value={1204} />
+                </div>
                 <div className="text-xs font-bold tracking-widest opacity-60">RECORDS</div>
               </motion.div>
             </div>
@@ -216,68 +228,84 @@ export default function Landing(){
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="grid grid-rows-[1.15fr_0.85fr] gap-6"
+            className="flex flex-col gap-6"
           >
-            <div className="bg-[#bbdafe] border border-black rounded-[36px] p-6 flex gap-6">
-              <motion.div whileHover={{ y: -4 }} className="flex-1 bg-white border border-black rounded-[24px] p-5 flex flex-col transition-shadow">
-                <div className="flex justify-between text-xs font-bold tracking-widest">
-                  <span>FIELD UNIT 01</span>
-                  <span>2026</span>
-                </div>
-                <img src="/assets/hero-1.png" alt="VeloxDx field unit" className="w-full aspect-[4/3] object-cover rounded-2xl border border-black mt-4" />
-                <div className="mt-4">
-                  <div className="font-bold text-sm">Gombe PHC — Yamaltu</div>
-                  <div className="text-xs text-black/60">Deployed Jan 2026 • 312 tests</div>
-                </div>
-              </motion.div>
-
-              <div className="w-[42%] hidden md:flex flex-col gap-6">
-                <motion.div whileHover={{ y: -4 }} className="bg-[#fedcdd] border border-black rounded-[24px] p-5 transition-shadow">
-                  <div className="text-xs font-bold tracking-widest flex justify-between">
-                    <span>CALIBRATION</span>
-                    <span>LAB</span>
+            <div className="bg-[#bbdafe] border border-black rounded-[36px] p-6 flex flex-col md:flex-row gap-6">
+              <TiltCard className="flex-1">
+                <div className="bg-white border border-black rounded-[24px] p-5 flex flex-col h-full">
+                  <div className="flex justify-between text-xs font-bold tracking-widest">
+                    <span>FIELD UNIT 01</span>
+                    <span>2026</span>
                   </div>
-                  <img src="/assets/hero-2.png" alt="Strip" className="h-36 mt-3 w-full object-cover rounded-xl border border-black" />
-                  <div className="text-sm font-bold mt-3">10-parameter strip</div>
-                  <div className="text-xs text-black/60">512 steps/pad • 45°</div>
-                </motion.div>
-
-                <motion.div whileHover={{ y: -4 }} className="bg-[#252525] text-white rounded-[24px] p-6 flex-1 border border-black transition-shadow">
-                  <div className="text-xs tracking-widest opacity-60 font-bold">SYNC STATUS</div>
-                  <div className="font-black text-4xl mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>1,204</div>
-                  <div className="text-sm opacity-70">records synced • 37 pending on SD</div>
-                  <div className="mt-3 h-2 bg-white/20 rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: "92%" }}
-                      transition={{ duration: 1.4, delay: 0.6, ease: "easeOut" }}
-                      className="h-full bg-[#e0fd72]"
-                    />
+                  <img src="/assets/hero-1.png" alt="VeloxDx field unit" className="w-full aspect-[4/3] object-cover rounded-2xl border border-black mt-4" />
+                  <div className="mt-4">
+                    <div className="font-bold text-sm">Gombe PHC — Yamaltu</div>
+                    <div className="text-xs text-black/60">Deployed Jan 2026 • 312 tests</div>
                   </div>
-                </motion.div>
+                </div>
+              </TiltCard>
+
+              <div className="w-full md:w-[44%] flex flex-col gap-6">
+                <TiltCard>
+                  <div className="bg-[#fedcdd] border border-black rounded-[24px] p-5 h-full">
+                    <div className="text-xs font-bold tracking-widest flex justify-between">
+                      <span>CALIBRATION</span>
+                      <span>LAB</span>
+                    </div>
+                    <img src="/assets/hero-2.png" alt="Strip" className="h-32 mt-3 w-full object-cover rounded-xl border border-black" />
+                    <div className="text-sm font-bold mt-2">10-parameter strip</div>
+                    <div className="text-xs text-black/60">512 steps/pad • 45°</div>
+                  </div>
+                </TiltCard>
+
+                <TiltCard>
+                  <div className="bg-[#252525] text-white rounded-[24px] p-5 flex-1 border border-black h-full flex flex-col justify-between">
+                    <div>
+                      <div className="text-xs tracking-widest opacity-60 font-bold">SYNC STATUS</div>
+                      <div className="font-black text-3xl mt-1" style={{fontFamily:'"Mona Sans", sans-serif'}}>
+                        <AnimatedCounter value={1204} />
+                      </div>
+                      <div className="text-xs opacity-70">records synced • 37 on SD</div>
+                    </div>
+                    <div className="mt-3 h-2 bg-white/20 rounded-full overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{ width: "92%" }}
+                        transition={{ duration: 1.4, delay: 0.6, ease: "easeOut" }}
+                        className="h-full bg-[#e0fd72]"
+                      />
+                    </div>
+                  </div>
+                </TiltCard>
               </div>
             </div>
 
-            <motion.div whileHover={{ y: -4 }} className="bg-white border border-black rounded-[36px] p-6 flex gap-6 transition-shadow">
-              <div className="flex-1">
-                <div className="text-xs font-bold tracking-widest flex justify-between">
-                  <span>ESP32-WROOM-32</span>
-                  <span>SECURE</span>
+            <div className="grid md:grid-cols-2 gap-6">
+              <TiltCard>
+                <div className="bg-white border border-black rounded-[28px] p-5 h-full flex flex-col justify-between">
+                  <div>
+                    <div className="text-xs font-bold tracking-widest flex justify-between">
+                      <span>ESP32-WROOM-32</span>
+                      <span>SECURE</span>
+                    </div>
+                    <img src="/assets/clinic.png" alt="Clinic" className="h-36 w-full object-cover rounded-2xl border border-black mt-3" />
+                  </div>
+                  <div className="flex justify-between mt-3 text-sm items-center">
+                    <span className="font-bold text-xs">Biliri LGA Health Centre</span>
+                    <span className="text-xs bg-[#e0fd72] border border-black rounded-full px-2.5 py-0.5 flex items-center gap-1.5 font-bold">
+                      <motion.span
+                        animate={{ opacity: [1, 0.3, 1] }}
+                        transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+                        className="w-2 h-2 rounded-full bg-emerald-600 inline-block"
+                      />
+                      Live
+                    </span>
+                  </div>
                 </div>
-                <img src="/assets/clinic.png" alt="Clinic" className="h-44 w-full object-cover rounded-2xl border border-black mt-4" />
-                <div className="flex justify-between mt-4 text-sm items-center">
-                  <span className="font-bold">Biliri LGA Health Centre</span>
-                  <span className="text-xs bg-[#e0fd72] border border-black rounded-full px-3 py-1 flex items-center gap-1.5 font-bold">
-                    <motion.span
-                      animate={{ opacity: [1, 0.3, 1] }}
-                      transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-                      className="w-2 h-2 rounded-full bg-emerald-600 inline-block"
-                    />
-                    Live
-                  </span>
-                </div>
-              </div>
-            </motion.div>
+              </TiltCard>
+
+              <LiveTelemetryTicker />
+            </div>
           </motion.div>
         </div>
       </section>
@@ -334,17 +362,23 @@ export default function Landing(){
 
           <div className="grid grid-cols-3 gap-6 mt-10">
             <motion.div whileHover={{ y: -6 }} className="bg-[#fedcdd] border border-black rounded-[24px] p-8 text-center transition-shadow">
-              <div className="font-black text-4xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>40+</div>
+              <div className="font-black text-4xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>
+                <AnimatedCounter value={40} suffix="+" />
+              </div>
               <div className="text-sm font-bold tracking-widest mt-2">CLINICS PILOTED</div>
               <div className="text-sm text-black/60 mt-2">Across Gombe, single-CHC to mobile outreaches</div>
             </motion.div>
             <motion.div whileHover={{ y: -6 }} className="bg-[#bbdafe] border border-black rounded-[24px] p-8 text-center transition-shadow">
-              <div className="font-black text-4xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>11</div>
+              <div className="font-black text-4xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>
+                <AnimatedCounter value={11} />
+              </div>
               <div className="text-sm font-bold tracking-widest mt-2">LGAs MAPPED</div>
               <div className="text-sm text-black/60 mt-2">Dummy GPS ready for real clinic coordinates</div>
             </motion.div>
             <motion.div whileHover={{ y: -6 }} className="bg-[#f3ea9a] border border-black rounded-[24px] p-8 text-center transition-shadow">
-              <div className="font-black text-4xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>8s</div>
+              <div className="font-black text-4xl" style={{fontFamily:'"Mona Sans", sans-serif'}}>
+                <AnimatedCounter value={8} suffix="s" />
+              </div>
               <div className="text-sm font-bold tracking-widest mt-2">MEDIAN READ</div>
               <div className="text-sm text-black/60 mt-2">LED warmup 120ms, integration 154ms</div>
             </motion.div>
@@ -359,39 +393,49 @@ export default function Landing(){
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.65 }}
-          className="bg-[#f5f3ea] border border-black rounded-[36px] p-8 md:p-10"
+          className="bg-[#f5f3ea] border border-black rounded-[36px] p-8 md:p-10 space-y-8"
         >
           <div className="flex items-center gap-3 text-xs font-black tracking-widest">
             <span className="w-2 h-2 bg-[#e0fd72] border border-black rounded-full"></span> DEVICE & BACKEND
           </div>
+
+          {/* Interactive Strip Scanner */}
+          <StripScanner />
+
           <h3 className="font-black text-3xl md:text-4xl tracking-tighter mt-3" style={{fontFamily:'"Mona Sans", sans-serif'}}>Everything you need to run a rural lab</h3>
           <div className="grid md:grid-cols-3 gap-6 mt-8">
-            <motion.div whileHover={{ y: -6 }} className="bg-white border border-black rounded-[24px] overflow-hidden transition-shadow">
-              <img src="/assets/hero-1.png" alt="Device" className="h-56 w-full object-cover border-b border-black" />
-              <div className="p-6">
-                <div className="text-xs font-black tracking-widest">01 — HARDWARE</div>
-                <div className="text-lg font-black mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>ESP32 + TCS34725 + 28BYJ-48</div>
-                <div className="text-sm text-black/60 mt-2">I2C 21/22, LED 4, Stepper 26/25/33/32, SD 23/19/18/15. 5V motor, 3.3V logic.</div>
+            <TiltCard>
+              <div className="bg-white border border-black rounded-[24px] overflow-hidden transition-shadow h-full">
+                <img src="/assets/hero-1.png" alt="Device" className="h-56 w-full object-cover border-b border-black" />
+                <div className="p-6">
+                  <div className="text-xs font-black tracking-widest">01 — HARDWARE</div>
+                  <div className="text-lg font-black mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>ESP32 + TCS34725 + 28BYJ-48</div>
+                  <div className="text-sm text-black/60 mt-2">I2C 21/22, LED 4, Stepper 26/25/33/32, SD 23/19/18/15. 5V motor, 3.3V logic.</div>
+                </div>
               </div>
-            </motion.div>
+            </TiltCard>
 
-            <motion.div whileHover={{ y: -6 }} className="bg-white border border-black rounded-[24px] overflow-hidden transition-shadow">
-              <img src="/assets/hero-2.png" alt="Strip" className="h-56 w-full object-cover border-b border-black" />
-              <div className="p-6">
-                <div className="text-xs font-black tracking-widest">02 — FIRMWARE</div>
-                <div className="text-lg font-black mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>Color calibration</div>
-                <div className="text-sm text-black/60 mt-2">512 steps/pad, clear-normalized RGB Euclidean to Negative … +++ per marker.</div>
+            <TiltCard>
+              <div className="bg-white border border-black rounded-[24px] overflow-hidden transition-shadow h-full">
+                <img src="/assets/hero-2.png" alt="Strip" className="h-56 w-full object-cover border-b border-black" />
+                <div className="p-6">
+                  <div className="text-xs font-black tracking-widest">02 — FIRMWARE</div>
+                  <div className="text-lg font-black mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>Color calibration</div>
+                  <div className="text-sm text-black/60 mt-2">512 steps/pad, clear-normalized RGB Euclidean to Negative … +++ per marker.</div>
+                </div>
               </div>
-            </motion.div>
+            </TiltCard>
 
-            <motion.div whileHover={{ y: -6 }} className="bg-white border border-black rounded-[24px] overflow-hidden transition-shadow">
-              <img src="/assets/clinic.png" alt="Clinic" className="h-56 w-full object-cover border-b border-black" />
-              <div className="p-6">
-                <div className="text-xs font-black tracking-widest">03 — SYNC</div>
-                <div className="text-lg font-black mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>Offline-first queue</div>
-                <div className="text-sm text-black/60 mt-2">Wi-Fi or SIM800L, SD JSON fallback, retry 15m, unique (device,patient,time).</div>
+            <TiltCard>
+              <div className="bg-white border border-black rounded-[24px] overflow-hidden transition-shadow h-full">
+                <img src="/assets/clinic.png" alt="Clinic" className="h-56 w-full object-cover border-b border-black" />
+                <div className="p-6">
+                  <div className="text-xs font-black tracking-widest">03 — SYNC</div>
+                  <div className="text-lg font-black mt-2" style={{fontFamily:'"Mona Sans", sans-serif'}}>Offline-first queue</div>
+                  <div className="text-sm text-black/60 mt-2">Wi-Fi or SIM800L, SD JSON fallback, retry 15m, unique (device,patient,time).</div>
+                </div>
               </div>
-            </motion.div>
+            </TiltCard>
           </div>
 
           <div className="mt-8 grid md:grid-cols-2 gap-6">
@@ -466,6 +510,11 @@ export default function Landing(){
               </div>
             </div>
           </motion.div>
+        </div>
+
+        {/* Live Interactive Surveillance Radar */}
+        <div className="mt-8">
+          <GombeRadarMap />
         </div>
       </section>
 
@@ -543,19 +592,14 @@ export default function Landing(){
             <h3 className="font-black text-[40px] leading-none tracking-tighter mt-3" style={{fontFamily:'"Mona Sans", sans-serif'}}>What you need<br/>to start</h3>
             <p className="text-sm text-black/60 mt-4 max-w-[36ch]">Everything for a one-week pilot: one strip per band, LGA list, one API key.</p>
           </div>
-          <div className="space-y-3">
-            {[
+          <AnimatedFAQ
+            items={[
               { q: 'What can you screen?', a: '10-parameter urine strips today. Swap calibration tables for other chemistries.' },
               { q: 'What do you need from us?', a: 'One sample strip per result band, your LGA list, and one device API key.' },
               { q: 'How fast is deployment?', a: 'Flash ESP32, seed devices, run queue:work — pilot in a week. SD covers gaps.' },
               { q: 'Does it work offline?', a: 'Yes. Writes to SD as timestamped JSON, retries every 15 minutes, marks synced on success.' },
-            ].map(faq => (
-              <details key={faq.q} className="border border-black rounded-2xl p-5 bg-[#f5f3ea] open:bg-white transition-colors">
-                <summary className="font-bold cursor-pointer">{faq.q}</summary>
-                <p className="text-sm text-black/70 mt-3">{faq.a}</p>
-              </details>
-            ))}
-          </div>
+            ]}
+          />
         </motion.div>
       </section>
 
